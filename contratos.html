@@ -722,8 +722,8 @@ function prep(rows,corte){CORTE=corte;ROWS=rows.filter(r=>!EXCLUIR.includes(norm
   MES_LIST=[...new Set(ROWS.map(r=>r.mes).filter(Boolean))].sort();}
 const mesLbl=k=>MESES[k%100]+(new Set(MES_LIST.map(m=>Math.floor(m/100))).size>1?' '+Math.floor(k/100):'');
 const SERIES=i=>['--s1','--s2','--s3','--s4'][i%4];
-const ESTADOS=['ENVIADA A PROVEEDOR','EN FIRMAS','PROCESO VALIDACION','SIN ESTADO'];
-const EST_LBL={'ENVIADA A PROVEEDOR':'Enviada a proveedor','EN FIRMAS':'En firmas','PROCESO VALIDACION':'Proceso validación','SIN ESTADO':'Sin estado'};
+const ESTADOS=['ENVIADA A PROVEEDOR','EN FIRMAS','PPTO','PROCESO VALIDACION','SIN ESTADO'];
+const EST_LBL={'ENVIADA A PROVEEDOR':'Enviada a proveedor','EN FIRMAS':'En firmas','PPTO':'PPTO','PROCESO VALIDACION':'Proceso validación','SIN ESTADO':'Sin estado'};
 // ---------- helpers
 const nf=(x,d=1)=>x==null||isNaN(x)?'–':x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pesos=x=>'$'+Math.round(x).toLocaleString('es-CL');
@@ -799,7 +799,7 @@ function valBuild(doc,R,nueva){
   {const gw=(W-28-5)/2,y0=60,hh=36,tt=(c.tVal||0)+(c.tGap||0)+(c.tEm||0);
     pdfPanel(doc,14,y0,gw,hh,'Recorrido de un proceso · días hábiles promedio');
     pdfBarraApilada(doc,19,y0+11,gw-10,8,[{v:c.tVal||0,t:nf(c.tVal),l:'Revisión de validación',c:[47,111,181]},{v:c.tGap||0,t:nf(c.tGap),l:'Firma → creación OC',c:[142,91,194]},{v:c.tEm||0,t:nf(c.tEm),l:'Emisión OC',c:[224,123,46]}],tt||1);
-    const ec={'ENVIADA A PROVEEDOR':[46,158,107],'EN FIRMAS':[47,111,181],'PROCESO VALIDACION':[224,123,46],'SIN ESTADO':[130,142,158]};
+    const ec={'ENVIADA A PROVEEDOR':[46,158,107],'EN FIRMAS':[47,111,181],'PPTO':[142,98,184],'PROCESO VALIDACION':[224,123,46],'SIN ESTADO':[130,142,158]};
     pdfPanel(doc,14+gw+5,y0,gw,hh,'Estado de los procesos del mes');
     pdfBarraApilada(doc,14+gw+10,y0+11,gw-10,8,ESTADOS.filter(e=>c.est[e]).map(e=>({v:c.est[e],l:EST_LBL[e],c:ec[e]})))}
   const fila=(n,k)=>[n,nf(c[k]),pv?nf(pv[k]):'–',pv?sg(c[k]-pv[k]):'–',nf(R.all[k])];
@@ -1043,7 +1043,7 @@ function render(){
       `El más antiguo es ${pd[0].prov} (${pd[0].resp}), con ${pd[0].age} días.`,`Monto pendiente: ${mm(sum(rs.filter(r=>r.pend),'monto'))}.`]:['No hay procesos pendientes con los filtros actuales.']);
     const en=rs.filter(r=>r.est==='ENVIADA A PROVEEDOR').length;
     setSum('est',[`${pc0(en,rs.length)} de los procesos ya tiene la OC enviada al proveedor.`,
-      `En firmas: ${rs.filter(r=>r.est==='EN FIRMAS').length} · En proceso de validación: ${rs.filter(r=>r.est==='PROCESO VALIDACION').length} · Sin estado: ${rs.filter(r=>r.est==='SIN ESTADO').length}.`]);
+      `En firmas: ${rs.filter(r=>r.est==='EN FIRMAS').length} · PPTO: ${rs.filter(r=>r.est==='PPTO').length} · En proceso de validación: ${rs.filter(r=>r.est==='PROCESO VALIDACION').length} · Sin estado: ${rs.filter(r=>r.est==='SIN ESTADO').length}.`]);
   }
   if(active==='base'||active==='ucomp'||active==='comp'){ // vistas nuevas: unidad por mes y funcionarios
     // etapas por mes (unidad)
