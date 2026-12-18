@@ -362,7 +362,7 @@ table.vg tr.nov .vg-id b::after{content:' · ' attr(data-etq);font-weight:500;co
 .gt-bar.urg{animation:gtp 1.8s ease-in-out infinite}
 @keyframes gtp{0%,100%{box-shadow:0 6px 12px -6px var(--bc),0 0 0 0 color-mix(in srgb,var(--bc) 55%,transparent)}50%{box-shadow:0 6px 12px -6px var(--bc),0 0 0 8px transparent}}
 .gt-end{top:14px;font-size:13.5px}.gt-end em{font-style:normal;font-weight:600;font-size:12px;color:var(--muted);margin-left:6px}
-.gt-end.l em{margin-left:0;margin-right:6px}
+.gt-end.l em{margin-left:6px;margin-right:0}
 .gt-dot{top:20px;width:14px;height:14px}
 .gt-today{width:3px;box-shadow:0 0 10px var(--accent)}
 .gt-todaylab{bottom:-11px;top:auto;font-size:11px;padding:2px 9px;box-shadow:0 4px 10px -3px var(--accent)}
@@ -379,11 +379,37 @@ table.vg tr.nov .vg-id b::after{content:' · ' attr(data-etq);font-weight:500;co
 .gt-h .gr{z-index:6;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .gchip{border-radius:999px;padding:5px 12px;font-weight:700;font-size:12.5px;text-align:center;line-height:1.15;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}.gchip small{display:block;font-weight:600;font-size:10.5px;opacity:.85}
 .gt-past,.gt-fut{position:absolute;top:11px;height:32px;z-index:1}
-.gt-past{background:var(--c);border-radius:16px 0 0 16px}
+.gt-past{background:var(--c);border-radius:16px 0 0 16px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden}.gt-past b{font:700 12px var(--fb);color:#fff;padding-right:26px;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.gt-gap{position:absolute;top:26px;height:0;border-top:3px dotted var(--c);opacity:.6;z-index:1}
 .gt-fut{border:2px solid var(--c);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,transparent) 0 7px,transparent 7px 13px);border-radius:0 16px 16px 0}.gt-fut.solo{border-radius:16px}
 .gt-hit{position:absolute;top:17px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--surface);border:2px solid var(--ink);font:700 11px/16px var(--fb);font-style:normal;text-align:center;color:var(--ink);z-index:3}.gt-hit.x{border-color:#D9534F;color:#D9534F}
 .gt-end{background:color-mix(in srgb,var(--surface) 92%,transparent);padding:1px 7px;border-radius:7px;z-index:4}
 .gt-sep em{font-style:normal;font-weight:600;color:var(--muted);margin-left:10px;text-transform:none;letter-spacing:0}
+
+.tv-top,.tv-foot{display:none}
+.gt-card.tv{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0;border:0;padding:22px 30px 16px;overflow:hidden;display:flex;flex-direction:column;--surface:#101f40;--surface-2:#14244a;--ink:#eaf0fb;--ink-2:#c4d0e6;--muted:#9fb0cc;--line:#223763;--vg1:rgba(77,163,255,.18);color:#eaf0fb;background:radial-gradient(1200px 700px at 85% -10%,#1d3a6b 0,transparent 60%),#0c1730 !important;backdrop-filter:none !important;box-shadow:none !important}
+.gt-card.tv .vg-tools{display:none}
+.gt-card.tv .tv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.gt-card.tv .tv-top h1{margin:0;font:700 clamp(26px,2.4vw,40px)/1.1 var(--fd,inherit);color:#fff}
+.gt-card.tv .tv-top .sub{color:#9fb0cc;font-size:clamp(14px,1.1vw,19px);margin-top:3px}
+.gt-card.tv .tv-top .clock{text-align:right}.gt-card.tv .tv-top .clock b{display:block;font:600 clamp(30px,2.8vw,48px)/1 var(--fb);color:#fff}
+.gt-card.tv .tv-top .clock span{color:#9fb0cc;font-size:clamp(12px,1vw,17px)}.gt-card.tv .tv-top .live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3ddc97;margin-right:7px;box-shadow:0 0 10px #3ddc97}
+.gt-card.tv .tv-top .exit{all:unset;cursor:pointer;margin-left:18px;font:600 13px var(--fb);color:#9fb0cc;border:1px solid #2d4577;border-radius:8px;padding:6px 12px;opacity:.35}.gt-card.tv .tv-top .exit:hover{opacity:1}
+.gt-card.tv .gt-sum{gap:14px;margin-bottom:12px}
+.gt-card.tv .gs-t{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 16px;border-radius:14px;border:0;border-left:8px solid var(--c);background:#14244a}
+.gt-card.tv .gs-t{justify-content:flex-start}.gt-card.tv .gs-t span{text-align:left !important;flex:0 1 auto !important}.gt-card.tv .gt-sep{color:#cfe0ff}
+.gt-card.tv .gs-t b{font-size:clamp(34px,3.4vw,58px);min-width:1.3em}.gt-card.tv .gs-t span{font-size:clamp(13px,1.1vw,19px);color:#c4d0e6;line-height:1.15}
+.gt-card.tv .gt-wrap{flex:1;height:auto !important;min-height:0;overflow:hidden;background:#101f40;border-radius:16px}
+.gt-card.tv .gt{min-width:0 !important;width:100%}
+.gt-card.tv .gt-r{height:64px}.gt-card.tv .gt-r .gl b{font-size:clamp(16px,1.3vw,23px)}.gt-card.tv .gt-r .gl span{font-size:clamp(12px,.95vw,17px)}
+.gt-card.tv .gt-past,.gt-card.tv .gt-fut{top:19px;height:26px}.gt-card.tv .gt-past b{font-size:14px}
+.gt-card.tv .gt-hit{top:22px;width:24px;height:24px;margin-left:-12px;font-size:13px;line-height:20px;background:#0c1730;border-color:#fff;color:#fff}
+.gt-card.tv .gt-end{top:4px;font-size:15px;font-weight:700}.gt-card.tv .gt-gap{top:32px}
+.gt-card.tv .gchip{font-size:clamp(13px,1.1vw,19px)}.gt-card.tv .gt-sep{font-size:clamp(14px,1.1vw,18px)}
+.gt-card.tv .gt-today{background:#ff6b61;box-shadow:0 0 14px #ff6b61}
+.gt-card.tv .tv-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:10px;color:#9fb0cc;font-size:clamp(12px,1vw,17px)}
+.gt-card.tv .tv-foot .lg span{margin-right:18px;white-space:nowrap}.gt-card.tv .tv-foot .lg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.gt-card.tv .tv-foot .dots i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#2d4577;margin-left:7px}.gt-card.tv .tv-foot .dots i.on{background:#3ddc97}
 .gt-card:fullscreen{background:var(--bg,var(--surface));padding:22px;overflow:auto}
 .gt-h .gl{align-items:center !important;justify-content:center !important;text-align:center;font-size:13px}
 /* Tarjetas de vistas: más atractivas (icono, color propio y estado activo relleno) */
@@ -620,9 +646,11 @@ tr.total td{font-weight:600;background:var(--surface-2)}
 <section class="panel" id="p-vg" hidden>
   <div class="sec-label">Carta Gantt · vencimientos</div>
   <div class="card gt-card" id="gt-card">
-    <div class="vg-tools"><input type="search" id="gt-q" placeholder="Buscar ID, proveedor o contrato" aria-label="Buscar"><label>Etapa <select id="gt-f"><option value="">Todas</option><option value="0">Sin gestión</option><option value="1">Informe solicitado</option><option value="2">Propuesta enviada</option><option value="3">Entregado a licitaciones</option><option value="4">Cerrado</option></select></label><label>Horizonte <select id="gt-h"><option value="90">Próximos 90 días</option><option value="180">6 meses</option><option value="365">12 meses</option></select></label><span class="hint" id="gt-n"></span><button type="button" class="gt-pres" id="gt-pres">⛶ Modo presentación</button></div>
+    <div class="tv-top" id="tv-top"></div>
+    <div class="vg-tools"><input type="search" id="gt-q" placeholder="Buscar ID, proveedor o contrato" aria-label="Buscar"><label>Etapa <select id="gt-f"><option value="">Todas</option><option value="0">Sin gestión</option><option value="1">Informe solicitado</option><option value="2">Propuesta enviada</option><option value="3">Entregado a licitaciones</option><option value="4">Cerrado</option></select></label><label>Horizonte <select id="gt-h"><option value="90">Próximos 90 días</option><option value="180">6 meses</option><option value="365">12 meses</option></select></label><span class="hint" id="gt-n"></span><button type="button" class="gt-pres" id="gt-pres">📺 Modo TV</button></div>
     <div class="gt-sum" id="gt-sum"></div>
     <div class="gt-wrap" id="gt"></div>
+    <div class="tv-foot" id="tv-foot"></div>
   </div>
   <div class="vg-leg" id="cal-leg"></div>
 </section>
@@ -1474,6 +1502,7 @@ function renderCal(){
     return `<button type="button" class="gs-t${GT.e===String(i)?' on':''}" data-e="${i}" style="--c:${ETG_COL[i]}"><b>${n}</b><span>${e}</span></button>`}).join('');
   sm.querySelectorAll('.gs-t').forEach(b=>b.onclick=()=>{GT.e=GT.e===b.dataset.e?'':b.dataset.e;document.getElementById('gt-f').value=GT.e;renderCal()});
   const q=normH(GT.q||''),rows=all.filter(c=>(GT.e===''||c.gEt===+GT.e)&&(!q||normH(c.id+' '+c.prov+' '+(c.nom||'')).includes(q))).sort((a,b)=>a.gEt-b.gEt||a.ter-b.ter||String(a.id).localeCompare(String(b.id)));
+  const per=Math.max(5,Math.floor((innerHeight-(innerHeight>900?440:380))/64)),pgs=TV.on?Math.max(1,Math.ceil(rows.length/per)):1;if(TV.on){TV.pages=pgs;TV.page%=pgs}const off=TV.on?TV.page*per:0,vis=TV.on?rows.slice(off,off+per):rows;
   document.getElementById('gt-n').textContent=`${rows.length} contratos · ${new Set(rows.map(c=>c.id)).size} licitaciones`;
   const months=[];for(let d=new Date(W0);d<W1;d=new Date(d.getFullYear(),d.getMonth()+1,1))months.push(new Date(d));
   const bands=months.map(m=>{const l=pc(m),r=pc(new Date(m.getFullYear(),m.getMonth()+1,1));return `left:${l}%;width:${r-l}%`});
@@ -1483,23 +1512,40 @@ function renderCal(){
   const hoyP=pc(HOY),stripes=months.map((m,i)=>`<div class="gt-st${i%2?' alt':''}" style="${bands[i]}"></div>`).join('');
   let html=`<div class="gt" style="--tw:${HZ<=90?720:HZ<=180?1300:2200}px;min-width:calc(var(--lw) + var(--tw) + 172px)"><div class="gt-h"><div class="gl">Licitación · proveedor</div><div class="gm">${mh}<span class="gt-todaylab" style="left:${hoyP}%">Hoy</span></div><div class="gr">Estado final</div></div>`;
   let lastG=-1;const SYM={q:'①',r:'②',s:'③',t:'✕'},HT={q:'Solicitud de informe al referente',r:'Envío de propuesta al proveedor',s:'Entrega de informes a licitaciones',t:'Aviso de término'};
-  rows.forEach((c,ri)=>{
+  vis.forEach((c,ri0)=>{const ri=ri0+off;
     if(c.gEt!==lastG){lastG=c.gEt;html+=`<div class="gt-sep" style="border-left-color:${ETG_COL[c.gEt]}">${ETG[c.gEt]}<em>${rows.filter(x=>x.gEt===c.gEt).length} contratos</em></div>`}
     const col=FG[c.fg][1],first=['q','r','s'].map(k=>c.hit[k]).filter(Boolean).sort((a,b)=>a-b)[0];
-    const xs=first&&first<HOY?pc(first):null,xh=pc(HOY),x1=pc(c.ter),beyond=c.ter>=W1;
-    const past=xs!=null&&xh>xs?`<i class="gt-past" style="left:${xs}%;width:${xh-xs}%"></i>`:'';
-    const fut=c.ter>HOY?`<i class="gt-fut${past?'':' solo'}" style="left:${xh}%;width:${Math.max(x1-xh,.6)}%"></i>`:'';
+    const xh=pc(HOY),x1=pc(c.ter),beyond=c.ter>=W1,fin=c.gEt===4?Math.min(lastHit(c),HOY.getTime()):HOY.getTime();
+    const xs=first&&first<fin?pc(first):null,xe=pc(new Date(fin)),dg=first?Math.max(0,Math.round((fin-first)/DAY)):0,twp=HZ<=90?720:HZ<=180?1300:2200,wpx=xs!=null?(xe-xs)/100*twp:0;
+    const gl=dg?(wpx>=170?dg+' d en gestión':wpx>=84?dg+' d':''):'';
+    const past=xs!=null&&xe>xs?`<i class="gt-past" style="left:${xs}%;width:${xe-xs}%" title="${dg} días en gestión (${fd(first)} → ${c.gEt===4?fd(new Date(fin)):'hoy'})">${gl?`<b>${gl}</b>`:''}</i>${c.gEt===4&&xh>xe?`<i class="gt-gap" style="left:${xe}%;width:${xh-xe}%"></i>`:''}`:'';
+    const fut=c.ter>HOY?`<i class="gt-fut${xs!=null?'':' solo'}" style="left:${xh}%;width:${Math.max(x1-xh,.6)}%"></i>`:'';
     const hits=['q','r','s','t'].filter(k=>c.hit[k]&&c.hit[k]>=W0&&c.hit[k]<W1).map(k=>`<i class="gt-hit${k==='t'?' x':''}" style="left:${pc(c.hit[k])}%" title="${HT[k]} · ${fd(c.hit[k])}">${SYM[k]}</i>`).join('');
     const sub=c.fg==='ren'?((/HASTA(?: EL)? (\d{1,2}\/\d{1,2}\/\d{2,4})/.exec(normH(c.obs))||[])[1]?'hasta '+/HASTA(?: EL)? (\d{1,2}\/\d{1,2}\/\d{2,4})/.exec(normH(c.obs))[1]:''):c.fg==='gest'?c.gEtl:'';
-    const tip=[c.id+' · '+c.prov,'Vence '+fd(c.ter)+' ('+c.dias+' días)','Estado final: '+(c.finTxt||'en gestión'),c.obs?'Obs.: '+c.obs:''].filter(Boolean).join('\n');
+    const tip=[c.id+' · '+c.prov,'Vence '+fd(c.ter)+' ('+c.dias+' días)',dg?'Tiempo en gestión: '+dg+' días':'','Estado final: '+(c.finTxt||'en gestión'),c.obs?'Obs.: '+c.obs:''].filter(Boolean).join('\n');
     window.CALD['r'+ri]=['Contrato '+c.id+' · '+c.prov,[c]];
     html+=`<div class="gt-r" data-k="r${ri}"><div class="gl" style="--sc:${col}" title="${esc(tip)}"><b>${esc(c.id)}</b><span>${esc(c.prov)}</span></div><div class="gm" style="--c:${col}">${stripes}<i class="gt-today" style="left:${hoyP}%"></i>${past}${fut}${hits}<span class="gt-end${x1>78?' l':''}" style="left:${x1}%">${beyond?'hasta ':''}${fd(c.ter)}<em>${c.dias} d</em></span></div><div class="gr"><span class="gchip" style="--c:${col}">${FG[c.fg][0]}${sub?`<small>${esc(sub)}</small>`:''}</span></div></div>`});
   if(!rows.length)html+='<p class="note" style="padding:14px">No hay contratos con ese filtro.</p>';
   gt.innerHTML=html+'</div>';
+  tvChrome(rows.length);
   gt.querySelectorAll('.gt-mh,.gt-r').forEach(b=>b.onclick=()=>{const d=window.CALD[b.dataset.k];if(d&&d[1].length)openContrDetail(d[0],d[1])});
   document.getElementById('cal-leg').innerHTML=Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+'<span><b>①</b> solicitud al referente</span><span><b>②</b> propuesta al proveedor</span><span><b>③</b> entrega a licitaciones</span><span><b style="color:#D9534F">✕</b> aviso de término</span><span>barra sólida: gestión transcurrida · rayada: tiempo hasta el término</span><span><b style="color:var(--accent)">|</b> hoy</span>';
 }
-const GT={q:'',e:'',h:'90'};
+const GT={q:'',e:'',h:'90'},TV={on:false,page:0,pages:1,timer:null};
+function tvChrome(n){const top=document.getElementById('tv-top'),ft=document.getElementById('tv-foot');if(!TV.on){top.innerHTML='';ft.innerHTML='';return}
+  const now=new Date(),hh=now.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Santiago'}),dd=now.toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'America/Santiago'});
+  let ago='';try{ago=' · actualizado hace '+Math.max(0,Math.round((Date.now()-lastAuto)/60000))+' min'}catch(e){}
+  const HZ=+GT.h||90,et=GT.e===''?'todas las etapas':ETG[+GT.e];
+  top.innerHTML=`<div><h1>Contratos por vencer · ${HZ===90?'próximos 90 días':HZ===180?'próximos 6 meses':'próximos 12 meses'}</h1><div class="sub">Hospital de Villarrica · Gestión de Contratos · Etapa: <b style="color:#fff">${et}</b> · ${n} contratos</div></div><div style="display:flex;align-items:center"><div class="clock"><b>${hh}</b><span><i class="live"></i>${dd}${ago}</span></div><button type="button" class="exit" id="tv-exit">Salir ✕</button></div>`;
+  document.getElementById('tv-exit').onclick=()=>setTv(false);
+  ft.innerHTML=`<div class="lg">${Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>① solicitud referente</span><span>② propuesta proveedor</span><span>③ entrega licitaciones</span><span>✕ aviso término</span></div><div>Página ${TV.page+1} de ${TV.pages} · cambia cada 20 s <span class="dots">${Array.from({length:TV.pages},(_,i)=>`<i class="${i===TV.page?'on':''}"></i>`).join('')}</span></div>`}
+function setTv(on){TV.on=on;TV.page=0;const c=document.getElementById('gt-card');c.classList.toggle('tv',on);document.documentElement.style.overflow=on?'hidden':'';clearInterval(TV.timer);
+  if(on){TV.timer=setInterval(()=>{if(TV.pages>1)TV.page=(TV.page+1)%TV.pages;renderCal()},20000);if(c.requestFullscreen&&!document.fullscreenElement)c.requestFullscreen().catch(()=>{})}
+  else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  renderCal()}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&TV.on)setTv(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&TV.on)setTv(false)});
+window.addEventListener('resize',()=>{if(TV.on)renderCal()});
 
 
 // ---- piezas visuales para los PDF (solo rectángulos y texto)
@@ -1634,7 +1680,8 @@ function pdfGantt(doc,W,H,y0){
     cy+=rh});
   cierra()}
 document.getElementById('rep-gen').addEventListener('click',descargarReporteGeneral);
-document.getElementById('gt-pres').addEventListener('click',()=>{const c=document.getElementById('gt-card');if(document.fullscreenElement)document.exitFullscreen();else if(c.requestFullscreen)c.requestFullscreen();});
+document.getElementById('gt-pres').addEventListener('click',()=>setTv(!TV.on));
+if(/[?&]tv=1/.test(location.search)){const go=()=>{const v=document.querySelector('.view[data-s="vg"]');if(v)v.click();setTv(true)};setTimeout(go,600)}
 document.getElementById('gt-q').addEventListener('input',e=>{GT.q=e.target.value;renderCal()});
 document.getElementById('gt-f').addEventListener('change',e=>{GT.e=e.target.value;renderCal()});
 document.getElementById('gt-h').addEventListener('change',e=>{GT.h=e.target.value;renderCal()});
