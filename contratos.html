@@ -378,6 +378,9 @@ table.vg tr.nov .vg-id b::after{content:' · ' attr(data-etq);font-weight:500;co
 .gt-h .gr,.gt-r .gr{flex:0 0 172px;position:sticky;right:0;z-index:3;background:var(--surface);border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:0 8px}
 .gt-h .gr{z-index:6;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .gchip{border-radius:999px;padding:5px 12px;font-weight:700;font-size:12.5px;text-align:center;line-height:1.15;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}.gchip small{display:block;font-weight:600;font-size:10.5px;opacity:.85}
+.gt-seg{position:absolute;top:11px;height:32px;z-index:1;background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 85%,#fff),var(--sc));display:flex;align-items:center;justify-content:center;border-right:2px solid rgba(255,255,255,.85);box-shadow:0 5px 10px -6px var(--sc)}
+.gt-seg.f{border-radius:16px 0 0 16px}.gt-seg.l{border-right:0}.gt-seg b{font:700 12px var(--fb);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);white-space:nowrap}
+.gt-card.tv .gt-seg{top:19px;height:26px}.gt-card.tv .gt-seg b{font-size:14px}
 .gt-past,.gt-fut{position:absolute;top:11px;height:32px;z-index:1}
 .gt-past{background:var(--c);border-radius:16px 0 0 16px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden}.gt-past b{font:700 12px var(--fb);color:#fff;padding-right:26px;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .gt-gap{position:absolute;top:26px;height:0;border-top:3px dotted var(--c);opacity:.6;z-index:1}
@@ -1516,10 +1519,11 @@ function renderCal(){
     if(gk(c)!==lastG){lastG=gk(c);const n=rows.filter(x=>gk(x)===lastG).length;html+=GT.g==='et'?`<div class="gt-sep" style="border-left-color:${ETG_COL[c.gEt]}">${ETG[c.gEt]}<em>${n} contratos</em></div>`:`<div class="gt-sep">${MN[c.ter.getMonth()]} ${c.ter.getFullYear()}<em>${n} contratos</em></div>`}
     const col=FG[c.fg][1],first=['q','r','s'].map(k=>c.hit[k]).filter(Boolean).sort((a,b)=>a-b)[0];
     const xh=pc(HOY),x1=pc(c.ter),beyond=c.ter>=W1,fin=c.gEt===4?Math.min(lastHit(c),HOY.getTime()):HOY.getTime();
-    const xs=first&&first<fin?pc(first):null,xe=pc(new Date(fin)),dg=first?Math.max(0,Math.round((fin-first)/DAY)):0,twp=HZ<=90?720:HZ<=180?1300:2200,wpx=xs!=null?(xe-xs)/100*twp:0;
-    const gl=dg?(wpx>=170?dg+' d en gestión':wpx>=84?dg+' d':''):'';
-    const past=xs!=null&&xe>xs?`<i class="gt-past" style="left:${xs}%;width:${xe-xs}%" title="${dg} días en gestión (${fd(first)} → ${c.gEt===4?fd(new Date(fin)):'hoy'})">${gl?`<b>${gl}</b>`:''}</i>${c.gEt===4&&xh>xe?`<i class="gt-gap" style="left:${xe}%;width:${xh-xe}%"></i>`:''}`:'';
-    const fut=c.ter>HOY?`<i class="gt-fut${xs!=null?'':' solo'}" style="left:${xh}%;width:${Math.max(x1-xh,.6)}%"></i>`:'';
+    const dg=first?Math.max(0,Math.round((fin-first)/DAY)):0,twp=HZ<=90?720:HZ<=180?1300:2200;
+    const hs=['q','r','s'].filter(k=>c.hit[k]&&c.hit[k]<HOY).map(k=>[k,c.hit[k].getTime()]).sort((a,b)=>a[1]-b[1]),SG={q:['Informe solicitado al referente',1],r:['Propuesta enviada al proveedor',2],s:['Entregado a licitaciones',3]};
+    const past=hs.map(([k,t],ix)=>{const e=ix<hs.length-1?hs[ix+1][1]:HOY.getTime(),last=ix===hs.length-1,l=pc(new Date(t)),w=pc(new Date(e))-l,d=Math.round((e-t)/DAY),px=w/100*twp,sc=last&&c.gEt===4?col:ETG_COL[SG[k][1]];
+      return w>0?`<i class="gt-seg${ix?'':' f'}${last?' l':''}" style="left:${l}%;width:${w}%;--sc:${sc}" title="${last&&c.gEt===4?esc('Estado final: '+(c.finTxt||'')+' · '):''}${SG[k][0]}: ${d} días (${fd(new Date(t))} → ${last?(c.gEt===4?'hoy':'hoy'):fd(new Date(e))})">${px>=46?`<b>${d} d</b>`:''}</i>`:''}).join('');
+    const fut=c.ter>HOY?`<i class="gt-fut${hs.length?'':' solo'}" style="left:${xh}%;width:${Math.max(x1-xh,.6)}%"></i>`:'';
     const hits=['q','r','s','t'].filter(k=>c.hit[k]&&c.hit[k]>=W0&&c.hit[k]<W1).map(k=>`<i class="gt-hit${k==='t'?' x':''}" style="left:${pc(c.hit[k])}%" title="${HT[k]} · ${fd(c.hit[k])}">${SYM[k]}</i>`).join('');
     const sub=c.fg==='ren'?((/HASTA(?: EL)? (\d{1,2}\/\d{1,2}\/\d{2,4})/.exec(normH(c.obs))||[])[1]?'hasta '+/HASTA(?: EL)? (\d{1,2}\/\d{1,2}\/\d{2,4})/.exec(normH(c.obs))[1]:''):c.fg==='gest'?c.gEtl:'';
     const tip=[c.id+' · '+c.prov,'Vence '+fd(c.ter)+' ('+c.dias+' días)',dg?'Tiempo en gestión: '+dg+' días':'','Estado final: '+(c.finTxt||'en gestión'),c.obs?'Obs.: '+c.obs:''].filter(Boolean).join('\n');
@@ -1529,7 +1533,7 @@ function renderCal(){
   gt.innerHTML=html+'</div>';
   tvChrome(rows.length);
   gt.querySelectorAll('.gt-mh,.gt-r').forEach(b=>b.onclick=()=>{const d=window.CALD[b.dataset.k];if(d&&d[1].length)openContrDetail(d[0],d[1])});
-  document.getElementById('cal-leg').innerHTML=Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+'<span><b>①</b> solicitud al referente</span><span><b>②</b> propuesta al proveedor</span><span><b>③</b> entrega a licitaciones</span><span><b style="color:#D9534F">✕</b> aviso de término</span><span>barra sólida: gestión transcurrida · rayada: tiempo hasta el término</span><span><b style="color:var(--accent)">|</b> hoy</span>';
+  document.getElementById('cal-leg').innerHTML=Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+'<span><b>①</b> solicitud al referente</span><span><b>②</b> propuesta al proveedor</span><span><b>③</b> entrega a licitaciones</span><span><b style="color:#D9534F">✕</b> aviso de término</span><span>tramos de color: <i style="background:#E39A2D"></i>informe solicitado <i style="background:#2F6FB5"></i>propuesta enviada <i style="background:#7A56B8"></i>entregado a licitaciones · rayada: tiempo hasta el término (color = estado final)</span><span><b style="color:var(--accent)">|</b> hoy</span>';
 }
 const GT={q:'',e:'',h:'max',g:'mes'},TV={on:false,page:0,pages:1,timer:null};
 function tvChrome(n){const top=document.getElementById('tv-top'),ft=document.getElementById('tv-foot');if(!TV.on){top.innerHTML='';ft.innerHTML='';return}
