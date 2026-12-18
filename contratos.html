@@ -647,7 +647,7 @@ tr.total td{font-weight:600;background:var(--surface-2)}
   <div class="sec-label">Carta Gantt · vencimientos</div>
   <div class="card gt-card" id="gt-card">
     <div class="tv-top" id="tv-top"></div>
-    <div class="vg-tools"><input type="search" id="gt-q" placeholder="Buscar ID, proveedor o contrato" aria-label="Buscar"><label>Etapa <select id="gt-f"><option value="">Todas</option><option value="0">Sin gestión</option><option value="1">Informe solicitado</option><option value="2">Propuesta enviada</option><option value="3">Entregado a licitaciones</option><option value="4">Cerrado</option></select></label><label>Horizonte <select id="gt-h"><option value="90">Próximos 90 días</option><option value="180">6 meses</option><option value="365">12 meses</option></select></label><span class="hint" id="gt-n"></span><button type="button" class="gt-pres" id="gt-pres">📺 Modo TV</button></div>
+    <div class="vg-tools"><input type="search" id="gt-q" placeholder="Buscar ID, proveedor o contrato" aria-label="Buscar"><label>Etapa <select id="gt-f"><option value="">Todas</option><option value="0">Sin gestión</option><option value="1">Informe solicitado</option><option value="2">Propuesta enviada</option><option value="3">Entregado a licitaciones</option><option value="4">Cerrado</option></select></label><label>Horizonte <select id="gt-h"><option value="max">Hasta dic 2027</option><option value="90">Próximos 90 días</option><option value="180">Próximos 6 meses</option></select></label><span class="hint" id="gt-n"></span><button type="button" class="gt-pres" id="gt-pres">📺 Modo TV</button></div>
     <div class="gt-sum" id="gt-sum"></div>
     <div class="gt-wrap" id="gt"></div>
     <div class="tv-foot" id="tv-foot"></div>
@@ -1493,7 +1493,7 @@ function gtCands(HZ){const lim=HOY.getTime()+HZ*864e5,rec=HOY.getTime()-60*864e5
 function renderCal(){
   const gt=document.getElementById('gt'),sm=document.getElementById('gt-sum');
   if(!CONTR){gt.innerHTML='<p class="note" style="padding:12px">Los contratos se leen en vivo desde Google Drive. '+(CONTR_ERR?esc(CONTR_ERR)+'.':'')+'</p>';sm.innerHTML='';return}
-  const MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],HZ=+GT.h||90,DAY=864e5;
+  const MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],DAY=864e5,HZ=GT.h==='max'?Math.ceil((new Date(2028,0,1)-HOY)/DAY):(+GT.h||90);
   const d0=new Date(HOY.getTime()-45*DAY),d1=new Date(HOY.getTime()+HZ*DAY);
   const W0=new Date(d0.getFullYear(),d0.getMonth(),1),W1=new Date(d1.getFullYear(),d1.getMonth()+1,1),TOT=W1-W0,pc=d=>Math.max(0,Math.min(100,(d-W0)/TOT*100));
   const all=gtCands(HZ);window.CALD={};
@@ -1503,12 +1503,12 @@ function renderCal(){
   sm.querySelectorAll('.gs-t').forEach(b=>b.onclick=()=>{GT.e=GT.e===b.dataset.e?'':b.dataset.e;document.getElementById('gt-f').value=GT.e;renderCal()});
   const q=normH(GT.q||''),rows=all.filter(c=>(GT.e===''||c.gEt===+GT.e)&&(!q||normH(c.id+' '+c.prov+' '+(c.nom||'')).includes(q))).sort((a,b)=>a.gEt-b.gEt||a.ter-b.ter||String(a.id).localeCompare(String(b.id)));
   const per=Math.max(5,Math.floor((innerHeight-(innerHeight>900?440:380))/64)),pgs=TV.on?Math.max(1,Math.ceil(rows.length/per)):1;if(TV.on){TV.pages=pgs;TV.page%=pgs}const off=TV.on?TV.page*per:0,vis=TV.on?rows.slice(off,off+per):rows;
-  document.getElementById('gt-n').textContent=`${rows.length} contratos · ${new Set(rows.map(c=>c.id)).size} licitaciones`;
+  document.getElementById('gt-n').textContent=`${new Set(rows.map(c=>c.id)).size} licitaciones · ${rows.length} contratos en el calendario`;
   const months=[];for(let d=new Date(W0);d<W1;d=new Date(d.getFullYear(),d.getMonth()+1,1))months.push(new Date(d));
   const bands=months.map(m=>{const l=pc(m),r=pc(new Date(m.getFullYear(),m.getMonth()+1,1));return `left:${l}%;width:${r-l}%`});
-  const inM=(c,m)=>c.ter.getFullYear()===m.getFullYear()&&c.ter.getMonth()===m.getMonth(),mx=Math.max(1,...months.map(m=>all.filter(c=>inM(c,m)).length));
-  const mh=months.map((m,i)=>{const a=all.filter(c=>inM(c,m)),ab=a.filter(c=>c.gEt<4).length,k='m'+i;window.CALD[k]=[`Contratos que vencen — ${m.toLocaleDateString('es-CL',{month:'long',year:'numeric'})}`,a];
-    return `<button class="gt-mh${i%2?' alt':''}" data-k="${k}" style="${bands[i]}" title="Ver detalle del mes"><span class="gy">${MN[m.getMonth()]} ${m.getFullYear()}</span><span class="gn">${a.length}</span>${ab?`<span class="gs">${ab} en gestión</span>`:'<span class="gs okk">'+(a.length?'todos cerrados':'—')+'</span>'}<i class="heat" style="--o:${Math.max(.08,a.length/mx)}"></i></button>`}).join('');
+  const inM=(c,m)=>c.ter.getFullYear()===m.getFullYear()&&c.ter.getMonth()===m.getMonth(),mxl=Math.max(1,...months.map(m=>new Set(all.filter(c=>inM(c,m)).map(c=>c.id)).size));
+  const mh=months.map((m,i)=>{const a=all.filter(c=>inM(c,m)),nl=new Set(a.map(c=>c.id)).size,sa=new Set(a.filter(c=>!c.ult).map(c=>c.id)).size,k='m'+i;window.CALD[k]=[`Contratos que vencen — ${m.toLocaleDateString('es-CL',{month:'long',year:'numeric'})}`,a];
+    return `<button class="gt-mh${i%2?' alt':''}" data-k="${k}" style="${bands[i]}" title="Ver detalle del mes"><span class="gy">${MN[m.getMonth()]} ${m.getFullYear()}</span><span class="gn">${nl}</span>${sa?`<span class="gs">${sa} sin aviso</span>`:'<span class="gs okk">'+(nl?'todas avisadas':'—')+'</span>'}<i class="heat" style="--o:${Math.max(.08,nl/mxl)}"></i></button>`}).join('');
   const hoyP=pc(HOY),stripes=months.map((m,i)=>`<div class="gt-st${i%2?' alt':''}" style="${bands[i]}"></div>`).join('');
   let html=`<div class="gt" style="--tw:${HZ<=90?720:HZ<=180?1300:2200}px;min-width:calc(var(--lw) + var(--tw) + 172px)"><div class="gt-h"><div class="gl">Licitación · proveedor</div><div class="gm">${mh}<span class="gt-todaylab" style="left:${hoyP}%">Hoy</span></div><div class="gr">Estado final</div></div>`;
   let lastG=-1;const SYM={q:'①',r:'②',s:'③',t:'✕'},HT={q:'Solicitud de informe al referente',r:'Envío de propuesta al proveedor',s:'Entrega de informes a licitaciones',t:'Aviso de término'};
@@ -1531,12 +1531,12 @@ function renderCal(){
   gt.querySelectorAll('.gt-mh,.gt-r').forEach(b=>b.onclick=()=>{const d=window.CALD[b.dataset.k];if(d&&d[1].length)openContrDetail(d[0],d[1])});
   document.getElementById('cal-leg').innerHTML=Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+'<span><b>①</b> solicitud al referente</span><span><b>②</b> propuesta al proveedor</span><span><b>③</b> entrega a licitaciones</span><span><b style="color:#D9534F">✕</b> aviso de término</span><span>barra sólida: gestión transcurrida · rayada: tiempo hasta el término</span><span><b style="color:var(--accent)">|</b> hoy</span>';
 }
-const GT={q:'',e:'',h:'90'},TV={on:false,page:0,pages:1,timer:null};
+const GT={q:'',e:'',h:'max'},TV={on:false,page:0,pages:1,timer:null};
 function tvChrome(n){const top=document.getElementById('tv-top'),ft=document.getElementById('tv-foot');if(!TV.on){top.innerHTML='';ft.innerHTML='';return}
   const now=new Date(),hh=now.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Santiago'}),dd=now.toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'America/Santiago'});
   let ago='';try{ago=' · actualizado hace '+Math.max(0,Math.round((Date.now()-lastAuto)/60000))+' min'}catch(e){}
-  const HZ=+GT.h||90,et=GT.e===''?'todas las etapas':ETG[+GT.e];
-  top.innerHTML=`<div><h1>Contratos por vencer · ${HZ===90?'próximos 90 días':HZ===180?'próximos 6 meses':'próximos 12 meses'}</h1><div class="sub">Hospital de Villarrica · Gestión de Contratos · Etapa: <b style="color:#fff">${et}</b> · ${n} contratos</div></div><div style="display:flex;align-items:center"><div class="clock"><b>${hh}</b><span><i class="live"></i>${dd}${ago}</span></div><button type="button" class="exit" id="tv-exit">Salir ✕</button></div>`;
+  const HZ=GT.h==='max'?999:(+GT.h||90),et=GT.e===''?'todas las etapas':ETG[+GT.e];
+  top.innerHTML=`<div><h1>Contratos por vencer · ${HZ===90?'próximos 90 días':HZ===180?'próximos 6 meses':'hasta dic 2027'}</h1><div class="sub">Hospital de Villarrica · Gestión de Contratos · Etapa: <b style="color:#fff">${et}</b> · ${n} contratos</div></div><div style="display:flex;align-items:center"><div class="clock"><b>${hh}</b><span><i class="live"></i>${dd}${ago}</span></div><button type="button" class="exit" id="tv-exit">Salir ✕</button></div>`;
   document.getElementById('tv-exit').onclick=()=>setTv(false);
   ft.innerHTML=`<div class="lg">${Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>① solicitud referente</span><span>② propuesta proveedor</span><span>③ entrega licitaciones</span><span>✕ aviso término</span></div><div>Página ${TV.page+1} de ${TV.pages} · cambia cada 20 s <span class="dots">${Array.from({length:TV.pages},(_,i)=>`<i class="${i===TV.page?'on':''}"></i>`).join('')}</span></div>`}
 function setTv(on){TV.on=on;TV.page=0;const c=document.getElementById('gt-card');c.classList.toggle('tv',on);document.documentElement.style.overflow=on?'hidden':'';clearInterval(TV.timer);
