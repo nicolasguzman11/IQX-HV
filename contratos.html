@@ -227,7 +227,7 @@ html[data-mode="dark"] .cn-open{background:#161f2c !important}html[data-mode="da
 .view[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .view[aria-selected="true"] .v-d{color:var(--ink-2)}
 .view:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.detail{position:fixed;inset:0;z-index:50;background:rgba(10,16,26,.45);display:flex;align-items:stretch;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 16px}
+.detail{position:fixed;inset:0;z-index:10000;background:rgba(10,16,26,.45);display:flex;align-items:stretch;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 16px}
 .det-box{background:var(--ground);border:1px solid var(--line);border-radius:12px;width:min(1400px,100%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .det-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
 .det-head h2{margin:0;font-family:var(--fd);font-size:20px}
@@ -1550,14 +1550,15 @@ function tvChrome(n){const top=document.getElementById('tv-top'),ft=document.get
   ft.innerHTML=`<div class="lg">${Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>1 aviso y solicitud de informe</span><span>2 entrega a licitaciones</span><span>✕ aviso de término</span></div><div class="fl"><div>Página ${TV.page+1} de ${TV.pages} · <span id="tv-st"></span> <span class="dots">${Array.from({length:TV.pages},(_,i)=>`<i class="${i===TV.page?'on':''}"></i>`).join('')}</span></div><div class="tvnav"><button type="button" id="tv-prev" title="Página anterior (←)">◀</button><button type="button" id="tv-pause" title="Pausar / reanudar (espacio)">${TV.paused?'▶':'⏸'}</button><button type="button" id="tv-next" title="Página siguiente (→)">▶</button></div></div>`;document.getElementById('tv-prev').onclick=()=>tvGo(-1);document.getElementById('tv-next').onclick=()=>tvGo(1);document.getElementById('tv-pause').onclick=()=>{TV.paused=!TV.paused;tvChrome(n);tvStatus()};}
 
 function tvStatus(){const e=document.getElementById('tv-st');if(e)e.textContent=TV.paused?'en pausa':TV.hover?'en pausa mientras miras una licitación':'cambia cada 20 s'}
-function tvTimer(){clearInterval(TV.timer);TV.timer=setInterval(()=>{if(TV.pages>1&&!TV.paused&&!TV.hover){TV.page=(TV.page+1)%TV.pages;renderCal()}else tvChrome(TV.n||0)},20000)}
+function tvTimer(){clearInterval(TV.timer);TV.timer=setInterval(()=>{if(TV.pages>1&&!TV.paused&&!TV.hover&&!detOpen()){TV.page=(TV.page+1)%TV.pages;renderCal()}else tvChrome(TV.n||0)},20000)}
 function tvGo(d){if(!TV.on||TV.pages<2)return;TV.page=(TV.page+d+TV.pages)%TV.pages;renderCal();tvTimer()}
 function setTv(on){TV.on=on;TV.page=0;const c=document.getElementById('gt-card');c.classList.toggle('tv',on);document.documentElement.style.overflow=on?'hidden':'';clearInterval(TV.timer);
-  if(on){TV.paused=false;TV.hover=false;tvTimer();if(c.requestFullscreen&&!document.fullscreenElement)c.requestFullscreen().catch(()=>{})}
+  if(on){TV.paused=false;TV.hover=false;tvTimer();const fe=document.documentElement;if(fe.requestFullscreen&&!document.fullscreenElement)fe.requestFullscreen().catch(()=>{})}
   else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   renderCal()}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&TV.on)setTv(false)});
-document.addEventListener('keydown',e=>{if(!TV.on)return;if(e.key==='Escape')setTv(false);else if(e.key==='ArrowRight'||e.key==='PageDown')tvGo(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')tvGo(-1);else if(e.key===' '){e.preventDefault();TV.paused=!TV.paused;tvChrome(TV.n||0);tvStatus()}});
+const detOpen=()=>{const d=document.getElementById('detail');return d&&!d.hidden};
+document.addEventListener('keydown',e=>{if(!TV.on||detOpen())return;if(e.key==='Escape')setTv(false);else if(e.key==='ArrowRight'||e.key==='PageDown')tvGo(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')tvGo(-1);else if(e.key===' '){e.preventDefault();TV.paused=!TV.paused;tvChrome(TV.n||0);tvStatus()}});
 (()=>{const g=document.getElementById('gt');g.addEventListener('mouseover',e=>{if(!TV.on)return;const h=!!e.target.closest('.gt-r');if(h!==TV.hover){TV.hover=h;tvStatus()}});g.addEventListener('mouseleave',()=>{if(TV.hover){TV.hover=false;tvStatus()}})})();
 window.addEventListener('resize',()=>{if(TV.on)renderCal()});
 
