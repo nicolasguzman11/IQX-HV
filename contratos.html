@@ -426,15 +426,47 @@ table.vg tr.nov .vg-id b::after{content:' · ' attr(data-etq);font-weight:500;co
 .gt-card.tv .gs-t b{font-size:clamp(34px,3.4vw,58px);min-width:1.3em}.gt-card.tv .gs-t span{font-size:clamp(13px,1.1vw,19px);color:#c4d0e6;line-height:1.15}
 .gt-card.tv .gt-wrap{flex:1;height:auto !important;min-height:0;overflow:hidden;background:#101f40;border-radius:16px}
 .gt-card.tv .gt{min-width:0 !important;width:100%}
-.gt-card.tv .gt-r{height:64px}.gt-card.tv .gt-r .gl b{font-size:clamp(16px,1.3vw,23px)}.gt-card.tv .gt-r .gl span{font-size:clamp(12px,.95vw,17px)}
-.gt-card.tv .gt-past,.gt-card.tv .gt-fut{top:19px;height:26px}.gt-card.tv .gt-past b{font-size:14px}
-.gt-card.tv .gt-hit{top:18px;width:28px;height:28px;margin-left:-14px;font-size:15px;line-height:22px}
-.gt-card.tv .gt-end{top:4px;font-size:15px;font-weight:700}.gt-card.tv .gt-gap{top:32px}
-.gt-card.tv .gchip{font-size:clamp(13px,1.1vw,19px)}.gt-card.tv .gt-sep{font-size:clamp(14px,1.1vw,18px)}
+.gt-card.tv .gt-r{height:50px}.gt-card.tv .gt-r .gl b{font-size:clamp(16px,1.3vw,23px)}.gt-card.tv .gt-r .gl span{font-size:clamp(12px,.95vw,17px)}
+.gt-card.tv .gt-past,.gt-card.tv .gt-fut,.gt-card.tv .gt-seg{top:17px;height:24px}.gt-card.tv .gt-past b{font-size:14px}
+.gt-card.tv .gt-hit{top:15px;width:28px;height:28px;margin-left:-14px;font-size:15px;line-height:22px}
+.gt-card.tv .gt-end{top:0;font-size:15px;font-weight:700}.gt-card.tv .gt-gap{top:32px}
+.gt-card.tv .gt-sep{height:38px;padding:0 14px;display:flex;align-items:center;gap:8px;box-sizing:border-box}.gt-card.tv .gt-r .gchip{padding:2px 12px;max-height:44px;overflow:hidden;box-sizing:border-box}.gt-card.tv .gt-r .gchip small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;margin:0 auto}.gt-card.tv .gchip{font-size:clamp(13px,1.1vw,19px)}.gt-card.tv .gt-sep{font-size:clamp(14px,1.1vw,18px)}
 .gt-card.tv .gt-today{background:rgba(255,107,97,.45);box-shadow:none}
 .gt-card.tv .tv-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:10px;color:#9fb0cc;font-size:clamp(12px,1vw,17px)}
 .gt-card.tv .tv-foot .lg span{margin-right:18px;white-space:nowrap}.gt-card.tv .tv-foot .lg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
 .gt-card.tv .tv-foot .dots i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#2d4577;margin-left:7px}.gt-card.tv .tv-foot .dots i.on{background:#3ddc97}
+
+/* Modo TV: pantallas de resumen (indicadores generales y validación/OC) */
+.gt-card.tv .gt-wrap{position:relative}
+.tvs{position:absolute;inset:0;box-sizing:border-box;padding:16px 18px;display:flex;flex-direction:column;gap:16px;color:#eaf0fb;font-family:var(--fb)}
+.tvs .row{display:grid;gap:16px}
+.tvs .tile{background:#14244a;border:1px solid #223763;border-radius:18px;padding:16px 18px 14px;position:relative;overflow:hidden;text-align:center}
+.tvs .tile::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.tvs .tile b{display:block;font:800 clamp(38px,4.2vw,72px)/1.05 var(--fb);color:var(--c)}
+.tvs .tile span{display:block;font-size:clamp(15px,1.3vw,23px);color:#eaf0fb;margin-top:4px}
+.tvs .tile small{display:block;font-size:clamp(12px,1vw,17px);color:#9fb0cc;margin-top:2px}
+.tvs .pan{background:#14244a;border:1px solid #223763;border-radius:18px;padding:14px 20px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.tvs .pan h3{margin:0 0 6px;font:700 clamp(16px,1.35vw,23px) var(--fb);color:#fff}
+.tvs .pan h3 em{font-style:normal;font-weight:500;color:#9fb0cc;font-size:.75em;margin-left:8px}
+.tvs .grow{flex:1;min-height:0}
+.tvs .dn{display:flex;flex-direction:column;align-items:center;justify-content:space-around;gap:14px;flex:1;min-height:0}
+.tvs .dn svg{width:min(62%,38vh);aspect-ratio:1;flex:none}
+.tvs .dn .lg{align-self:stretch;display:flex;flex-direction:column;gap:9px}
+.tvs .dn .lg div{display:flex;align-items:center;gap:12px;background:#0f1d3d;border:1px solid #223763;border-radius:12px;padding:10px 14px;font-size:clamp(15px,1.3vw,22px)}
+.tvs .dn .lg i{width:16px;height:16px;border-radius:4px;flex:none}
+.tvs .dn .lg b{margin-left:auto;font-size:1.15em}.tvs .dn .lg em{font-style:normal;color:#9fb0cc;min-width:4.2em;text-align:right;white-space:nowrap}.tvs .dn .lg div{white-space:nowrap}
+.tvs .eb{display:flex;flex-direction:column;gap:22px;flex:1;justify-content:center}
+.tvs .eb .l{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,2fr) 2.4em;align-items:center;gap:12px;font-size:clamp(14px,1.2vw,20px)}
+.tvs .eb .l .t{height:30px;border-radius:7px;background:#0f1d3d;overflow:hidden}.tvs .eb .l .t i{display:block;height:100%;border-radius:7px;background:var(--c)}
+.tvs .eb .l b{text-align:right;font-size:1.15em}
+.tvs .chips{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.tvs .chips span{display:inline-flex;align-items:center;gap:8px;background:#0f1d3d;border:1px solid #223763;border-radius:999px;padding:6px 14px;font-size:clamp(13px,1.1vw,18px)}
+.tvs .chips i{width:12px;height:12px;border-radius:50%}.tvs .chips b{font-size:1.15em}
+.tvs .stk{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:8px 0 10px}
+.tvs .stk i{display:flex;align-items:center;justify-content:center;font:800 clamp(15px,1.3vw,22px) var(--fb);color:#fff;font-style:normal;white-space:nowrap}
+.tvs .skl{display:flex;gap:22px;flex-wrap:wrap;font-size:clamp(13px,1.1vw,18px);color:#c4d0e6}.tvs .skl i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+.tvs .lect{font-size:clamp(14px,1.15vw,19px);color:#c4d0e6;font-style:italic;margin-top:8px}
+.tvs svg text{font-family:var(--fb)}
 .gt-card:fullscreen{background:var(--bg,var(--surface));padding:22px;overflow:auto}
 .gt-h .gl{align-items:center !important;justify-content:center !important;text-align:center;font-size:13px}
 /* Tarjetas de vistas: más atractivas (icono, color propio y estado activo relleno) */
@@ -1517,6 +1549,45 @@ let VG={per:'u12',filt:'todos',q:'',sk:'tot',sd:-1};
 const lastHit=c=>Math.max(0,...Object.values(c.hit||{}).map(d=>d.getTime()));
 function gtCands(HZ){const lim=HOY.getTime()+HZ*864e5,rec=HOY.getTime()-60*864e5;
   return licitaciones().filter(l=>l.vig.length).flatMap(l=>l.vig).filter(c=>c.ter&&(c.ter.getTime()<lim||(c.gEt>=1&&lastHit(c)>=rec)))}
+
+// ===== Modo TV · pantallas de resumen (1: indicadores generales · última: validación y órdenes de compra)
+function tvDonut(vals,cols){const tot=vals.reduce((a,b)=>a+b,0);if(!tot)return '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="73" fill="none" stroke="#223763" stroke-width="34"/></svg>';
+  const nz=vals.filter(Boolean).length,R=96,r=60;let a0=-Math.PI/2,o='';const P=(a,q)=>(100+q*Math.cos(a)).toFixed(2)+' '+(100+q*Math.sin(a)).toFixed(2);
+  vals.forEach((v,i)=>{if(!v)return;const a1=a0+v/tot*2*Math.PI-(nz>1?.03:.0002),lg=(a1-a0)>Math.PI?1:0;
+    o+=`<path d="M${P(a0,R)}A${R} ${R} 0 ${lg} 1 ${P(a1,R)}L${P(a1,r)}A${r} ${r} 0 ${lg} 0 ${P(a0,r)}Z" fill="${cols[i]}"/>`;a0+=v/tot*2*Math.PI});
+  return `<svg viewBox="0 0 200 200">${o}<text x="100" y="108" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">${tot}</text></svg>`}
+function tvSlideInd(){
+  const LV=licitaciones().filter(l=>l.vig.length);LV.forEach(l=>{l.mec=mecanismo(l.id);l.fin=l.crit?'CRITICO':estadoFinal(l.estado)==='SEGUIMIENTO'?'SEGUIMIENTO':estadoFinal(l.estado)==='OK'?'OK':'CRITICO'});
+  const N=LV.length,nc=LV.reduce((a,l)=>a+l.vig.length,0),by=(k,v)=>LV.filter(l=>l[k]===v).length,pc=n=>N?nf(n/N*100)+' %':'–';
+  const lic=by('mec','Licitación'),td=by('mec','Trato directo'),ot=by('mec','Otro');
+  const R=gtCands(120).filter(c=>c.dias!=null&&c.dias>=0),n=f=>R.filter(f).length,gest=n(c=>c.fg==='gest'),ren=n(c=>c.fg==='ren'),nr=n(c=>c.fg==='rech'||c.fg==='sinren'),fin=n(c=>c.fg==='fin');
+  const tile=(c,b,t,sm)=>`<div class="tile" style="--c:${c}"><b>${b}</b><span>${t}</span><small>${sm}</small></div>`;
+  const dona=(tit,labs,vals,cols)=>`<div class="pan"><h3>${tit}</h3><div class="dn">${tvDonut(vals,cols)}<div class="lg">${labs.map((l,i)=>`<div><i style="background:${cols[i]}"></i>${l}<b>${vals[i]}</b><em>${pc(vals[i])}</em></div>`).join('')}</div></div></div>`;
+  const ML=['Licitación','Trato directo'].concat(ot?['Otro']:[]),et=ETG.map((e,i)=>n(c=>c.gEt===i)),mx=Math.max(1,...et.slice(1));
+  return `<div class="tvs"><div class="row" style="grid-template-columns:repeat(3,1fr)">${tile('#9fc4ff',N,'Contratos vigentes',nc+' contratos por proveedor')}${tile('#9fc4ff',lic,'Licitaciones',pc(lic)+' del total')}${tile('#5aa9ff',td,'Tratos directos',pc(td)+' del total')}</div>
+  <div class="row grow" style="grid-template-columns:1fr 1fr">${dona('Estado final',['Crítico','Seguimiento','OK'],['CRITICO','SEGUIMIENTO','OK'].map(f=>by('fin',f)),PIE_EST)}${dona('Mecanismo de compra',ML,ML.map(m=>by('mec',m)),PIE_MEC)}
+  </div></div>`}
+function tvLine(S,ser,sel,multi){const W=900,H=330,l=46,r=18,t=16,b=40,pw=W-l-r,ph=H-t-b;let mx=Math.max(5,...S.flatMap(x=>ser.map(q=>x[q.k]||0)));mx=Math.ceil(mx/4)*4;const n=S.length,X=i=>l+(n>1?pw*i/(n-1):pw/2),Y=v=>t+ph-ph*v/mx;let o='';
+  for(let g=0;g<=4;g++){const v=mx*g/4;o+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#223763"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end" font-size="15" fill="#9fb0cc">${Math.round(v)}</text>`}
+  S.forEach((x,i)=>{if(x.m===sel)o+=`<rect x="${X(i)-pw/n/2}" y="${t}" width="${pw/n}" height="${ph}" fill="#4da3ff" opacity=".14"/>`;o+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" font-size="16" font-weight="${x.m===sel?800:500}" fill="${x.m===sel?'#fff':'#9fb0cc'}">${vshort(x.m,multi)}</text>`});
+  ser.forEach(q=>{const pts=S.map((x,i)=>x[q.k]==null?null:[X(i),Y(x[q.k]),x[q.k]]).filter(Boolean);o+=`<polyline fill="none" stroke="${q.c}" stroke-width="4" stroke-linejoin="round" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`;
+    pts.forEach(p=>{o+=`<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${q.c}"/>`;if(q.lab)o+=`<text x="${p[0]}" y="${p[1]-12}" text-anchor="middle" font-size="16" font-weight="700" fill="${q.c}">${nf(p[2])}</text>`})});
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%">${o}</svg>`}
+function tvBars(S,key,sel,multi){const W=600,H=330,t=26,b=40,l=8,r=8,ph=H-t-b,pw=W-l-r,mx=Math.max(1,...S.map(x=>x[key]||0)),n=S.length,gw=pw/n,bw=Math.min(70,gw*.62);let o=`<line x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}" stroke="#223763"/>`;
+  S.forEach((x,i)=>{const v=x[key]||0,h=ph*v/mx,bx=l+i*gw+(gw-bw)/2,on=x.m===sel;o+=`<rect x="${bx}" y="${t+ph-h}" width="${bw}" height="${h}" rx="6" fill="${on?'#4da3ff':'#5b7fb3'}"/><text x="${bx+bw/2}" y="${t+ph-h-8}" text-anchor="middle" font-size="18" font-weight="${on?800:600}" fill="#fff">${v}</text><text x="${bx+bw/2}" y="${H-12}" text-anchor="middle" font-size="16" font-weight="${on?800:500}" fill="${on?'#fff':'#9fb0cc'}">${vshort(x.m,multi)}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%">${o}</svg>`}
+function tvSlideVal(){
+  let R=null;try{if(ROWS.length)R=valRepDatos()}catch(e){}
+  if(!R||!R.cur)return '<div class="tvs"><div class="pan grow" style="justify-content:center;align-items:center;font-size:24px;color:#9fb0cc">Sin datos de validación y órdenes de compra</div></div>';
+  const c=R.cur,pv=R.prev,multi=new Set(R.S.map(x=>Math.floor(x.m/100))).size>1,vs=pv?'vs '+vlbl(pv.m).split(' ')[0]:'',pct=(a,b)=>b?sg(100*(a-b)/b,0,'%'):'–';
+  const tile=(c2,b,t,sm)=>`<div class="tile" style="--c:${c2}"><b>${b}</b><span>${t}</span><small>${sm||'&nbsp;'}</small></div>`;
+  const tt=(c.tVal||0)+(c.tGap||0)+(c.tEm||0)||1,seg=(v,col,l)=>({v:v||0,col,l});
+  const st=[seg(c.tVal,'#2F6FB5','Revisión de validación'),seg(c.tGap,'#8E5BC2','Firma → creación OC'),seg(c.tEm,'#E07B2E','Emisión OC')];
+  const lect=vlbl(R.sel)+' tuvo '+c.n+' procesos'+(pv&&pv.n?' ('+pct(c.n,pv.n)+' '+vs+')':'')+' y un tiempo total de '+nf(c.tTot)+' días hábiles'+(pv&&pv.tTot!=null?' ('+sg(c.tTot-pv.tTot)+' días '+vs+')':'')+'; el promedio del período es '+nf(R.all.tTot)+' días.';
+  return `<div class="tvs"><div class="row" style="grid-template-columns:repeat(5,1fr)">${tile('#9fc4ff',c.n,'Procesos del mes',pv?pct(c.n,pv.n)+' '+vs:'')}${tile('#9fc4ff',mm(c.monto),'Monto tramitado',pv?pct(c.monto,pv.monto)+' '+vs:'')}${tile('#3ddc97',nf(c.tTot),'Tiempo total (días hábiles)',pv?sg(c.tTot-pv.tTot)+' días '+vs:'')}${tile('#ff6b61',nf(c.pdv)+'%','Devolución a referente',c.dv+' procesos')}${tile('#F2B134',c.pend,'Sin enviar a proveedor','procesos pendientes')}</div>
+  <div class="row grow" style="grid-template-columns:1.5fr 1fr"><div class="pan"><h3>Tendencia de los tiempos<em>días hábiles, promedio por proceso</em></h3><div class="skl" style="margin-bottom:4px"><span><i style="background:#2F6FB5"></i>Revisión de validación</span><span><i style="background:#E07B2E"></i>Emisión de OC</span><span><i style="background:#3ddc97"></i>Tiempo total</span></div><div class="grow">${tvLine(R.S,[{k:'tVal',c:'#2F6FB5'},{k:'tEm',c:'#E07B2E'},{k:'tTot',c:'#3ddc97',lab:true}],R.sel,multi)}</div></div>
+  <div class="pan"><h3>Procesos por mes</h3><div class="grow">${tvBars(R.S,'n',R.sel,multi)}</div></div></div>
+  <div class="pan"><h3>Recorrido de un proceso<em>días hábiles promedio · ${vlbl(R.sel)}</em></h3><div class="stk">${st.map(x=>x.v?`<i style="width:${x.v/tt*100}%;background:${x.col}">${nf(x.v)}</i>`:'').join('')}</div><div class="skl">${st.map(x=>`<span><i style="background:${x.col}"></i>${x.l}</span>`).join('')}</div><div class="lect">${esc(lect)}</div></div></div>`}
 function renderCal(){
   const gt=document.getElementById('gt'),sm=document.getElementById('gt-sum');
   if(!CONTR){gt.innerHTML='<p class="note" style="padding:12px">Los contratos se leen en vivo desde Google Drive. '+(CONTR_ERR?esc(CONTR_ERR)+'.':'')+'</p>';sm.innerHTML='';return}
@@ -1529,7 +1600,9 @@ function renderCal(){
     return `<button type="button" class="gs-t${GT.e===String(i)?' on':''}" data-e="${i}" style="--c:${ETG_COL[i]}"><b>${n}</b><span>${e}</span></button>`}).join('');
   sm.querySelectorAll('.gs-t').forEach(b=>b.onclick=()=>{GT.e=GT.e===b.dataset.e?'':b.dataset.e;document.getElementById('gt-f').value=GT.e;renderCal()});
   const q=normH(GT.q||''),rows=all.filter(c=>(GT.e===''||c.gEt===+GT.e)&&(!q||normH(c.id+' '+c.prov+' '+(c.nom||'')).includes(q))).sort((a,b)=>(GT.g==='et'?a.gEt-b.gEt:0)||a.ter-b.ter||String(a.id).localeCompare(String(b.id)));
-  const per=Math.max(5,Math.floor((innerHeight-(innerHeight>900?395:355))/64)),pgs=TV.on?Math.max(1,Math.ceil(rows.length/per)):1;if(TV.on){TV.pages=pgs;TV.page%=pgs}const off=TV.on?TV.page*per:0,vis=TV.on?rows.slice(off,off+per):rows;
+  const per=Math.max(5,Math.floor((innerHeight-430)/50)),gp=Math.max(1,Math.ceil(rows.length/per)),pgs=TV.on?gp+2:1;if(TV.on){TV.pages=pgs;TV.page%=pgs;TV.slide=TV.page===0?'ind':TV.page===pgs-1?'val':'gt'}else TV.slide='gt';
+  if(TV.on&&TV.slide!=='gt'){gt.innerHTML=TV.slide==='ind'?tvSlideInd():tvSlideVal();TV.n=rows.length;tvChrome(rows.length);tvStatus();return}
+  const off=TV.on?(TV.page-1)*per:0,vis=TV.on?rows.slice(off,off+per):rows;
   document.getElementById('gt-n').textContent=`${new Set(rows.map(c=>c.id)).size} licitaciones · ${rows.length} contratos en el calendario`;
   const months=[];for(let d=new Date(W0);d<W1;d=new Date(d.getFullYear(),d.getMonth()+1,1))months.push(new Date(d));
   const bands=months.map(m=>{const l=pc(m),r=pc(new Date(m.getFullYear(),m.getMonth()+1,1));return `left:${l}%;width:${r-l}%`});
@@ -1563,10 +1636,10 @@ const GT={q:'',e:'',h:'max',g:'mes'},TV={on:false,page:0,pages:1,timer:null,hove
 function tvChrome(n){const top=document.getElementById('tv-top'),ft=document.getElementById('tv-foot');if(!TV.on){top.innerHTML='';ft.innerHTML='';return}
   const now=new Date(),hh=now.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Santiago'}),dd=now.toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'America/Santiago'});
   let ago='';try{ago=' · actualizado hace '+Math.max(0,Math.round((Date.now()-lastAuto)/60000))+' min'}catch(e){}
-  const HZ=120;
-  top.innerHTML=`<div><h1>Contratos por vencer 120 días</h1><div class="sub">Hospital de Villarrica · Gestión de Contratos · ${n} contratos</div></div><div style="display:flex;align-items:center"><div class="clock"><b>${hh}</b><span><i class="live"></i>${dd}${ago}</span></div><button type="button" class="exit" id="tv-exit">Salir ✕</button></div>`;
+  const HZ=120,SL=TV.slide||'gt',TT=SL==='ind'?['Resumen general · Gestión de contratos','Hospital de Villarrica · Departamento Logística-Abastecimiento']:SL==='val'?['Validación y órdenes de compra','Hospital de Villarrica · Departamento Logística-Abastecimiento']:['Contratos por vencer 120 días','Hospital de Villarrica · Gestión de Contratos · '+n+' contratos'];
+  top.innerHTML=`<div><h1>${TT[0]}</h1><div class="sub">${TT[1]}</div></div><div style="display:flex;align-items:center"><div class="clock"><b>${hh}</b><span><i class="live"></i>${dd}${ago}</span></div><button type="button" class="exit" id="tv-exit">Salir ✕</button></div>`;
   document.getElementById('tv-exit').onclick=()=>setTv(false);
-  ft.innerHTML=`<div class="lg">${Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>1 aviso y solicitud de informe</span><span>2 entrega a licitaciones</span><span>✕ aviso de término</span></div><div class="fl"><div>Página ${TV.page+1} de ${TV.pages} · <span id="tv-st"></span> <span class="dots">${Array.from({length:TV.pages},(_,i)=>`<i class="${i===TV.page?'on':''}"></i>`).join('')}</span></div><div class="tvnav"><button type="button" id="tv-prev" title="Página anterior (←)">◀</button><button type="button" id="tv-pause" title="Pausar / reanudar (espacio)">${TV.paused?'▶':'⏸'}</button><button type="button" id="tv-next" title="Página siguiente (→)">▶</button></div></div>`;document.getElementById('tv-prev').onclick=()=>tvGo(-1);document.getElementById('tv-next').onclick=()=>tvGo(1);document.getElementById('tv-pause').onclick=()=>{TV.paused=!TV.paused;tvChrome(n);tvStatus()};}
+  ft.innerHTML=`<div class="lg">${Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>1 aviso y solicitud de informe</span><span>2 entrega a licitaciones</span><span>✕ aviso de término</span></div><div class="fl"><div>Página ${TV.page+1} de ${TV.pages} · <span id="tv-st"></span> <span class="dots">${Array.from({length:TV.pages},(_,i)=>`<i class="${i===TV.page?'on':''}"></i>`).join('')}</span></div><div class="tvnav"><button type="button" id="tv-prev" title="Página anterior (←)">◀</button><button type="button" id="tv-pause" title="Pausar / reanudar (espacio)">${TV.paused?'▶':'⏸'}</button><button type="button" id="tv-next" title="Página siguiente (→)">▶</button></div></div>`;document.getElementById('tv-prev').onclick=()=>tvGo(-1);document.getElementById('tv-next').onclick=()=>tvGo(1);document.getElementById('tv-pause').onclick=()=>{TV.paused=!TV.paused;tvChrome(n);tvStatus()};if(SL!=='gt'){const lg=ft.querySelector('.lg');if(lg)lg.innerHTML=''}}
 
 function tvStatus(){const e=document.getElementById('tv-st');if(e)e.textContent=TV.paused?'en pausa':TV.hover?'en pausa mientras miras una licitación':'cambia cada 20 s'}
 function tvTimer(){clearInterval(TV.timer);TV.timer=setInterval(()=>{if(TV.pages>1&&!TV.paused&&!TV.hover&&!detOpen()){TV.page=(TV.page+1)%TV.pages;renderCal()}else tvChrome(TV.n||0)},20000)}

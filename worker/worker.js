@@ -335,6 +335,9 @@ function menuPage() {
   }
   .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal-2);box-shadow:0 0 0 0 rgba(30,156,139,.6);animation:ping 2s infinite;}
   .live.lock{color:#A86500;}
+  .tvbtn{position:absolute;top:50px;right:20px;z-index:2;display:inline-flex;align-items:center;gap:7px;font:600 12px var(--sans,inherit);color:#8a5a00;background:rgba(232,163,61,.14);border:1px solid rgba(232,163,61,.5);border-radius:999px;padding:6px 13px;cursor:pointer;transition:background .2s,color .2s,transform .2s;}
+  .tvbtn svg{width:15px;height:15px;}
+  .tvbtn:hover,.tvbtn:focus-visible{background:#E8A33D;color:#fff;outline:none;transform:translateY(-1px);}
   .live.lock::before{background:#E8A33D;animation:none;box-shadow:none;}
   @keyframes ping{0%{box-shadow:0 0 0 0 rgba(30,156,139,.5);}70%{box-shadow:0 0 0 8px rgba(30,156,139,0);}100%{box-shadow:0 0 0 0 rgba(30,156,139,0);}}
   .tile h2{margin:0;font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.01em;position:relative;}
@@ -387,6 +390,7 @@ function menuPage() {
       <div class="cards c2">
       <a class="tile" style="--c:#E8A33D" href="/contratos">
         <span class="live">En vivo</span>
+        <button type="button" class="tvbtn" title="Abrir el Modo TV (pantalla completa)" onclick="event.preventDefault();event.stopPropagation();location.href='/contratos?tv=1'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Modo TV</button>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
         <h2>Gestión de Contratos</h2>
         <p>Indicadores, vencimientos y avisos de contratos, y validación de órdenes de compra por responsable.</p>
