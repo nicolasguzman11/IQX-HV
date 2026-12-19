@@ -398,6 +398,7 @@ table.vg tr.nov .vg-id b::after{content:' · ' attr(data-etq);font-weight:500;co
 .gt-card.tv .tv-top .sub{color:#9fb0cc;font-size:clamp(14px,1.1vw,19px);margin-top:3px}
 .gt-card.tv .tv-top .clock{text-align:right}.gt-card.tv .tv-top .clock b{display:block;font:600 clamp(30px,2.8vw,48px)/1 var(--fb);color:#fff}
 .gt-card.tv .tv-top .clock span{color:#9fb0cc;font-size:clamp(12px,1vw,17px)}.gt-card.tv .tv-top .live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3ddc97;margin-right:7px;box-shadow:0 0 10px #3ddc97}
+.gt-card.tv .tvnav{display:flex;gap:10px;margin-left:22px}.gt-card.tv .tvnav button{all:unset;cursor:pointer;width:52px;height:46px;text-align:center;line-height:46px;font-size:20px;color:#fff;background:#1d3a6b;border:1px solid #2d4577;border-radius:12px}.gt-card.tv .tvnav button:hover{background:#2a4f8f}
 .gt-card.tv .tv-top .exit{all:unset;cursor:pointer;margin-left:18px;font:600 13px var(--fb);color:#9fb0cc;border:1px solid #2d4577;border-radius:8px;padding:6px 12px;opacity:.35}.gt-card.tv .tv-top .exit:hover{opacity:1}
 .gt-card.tv .gt-sum{gap:14px;margin-bottom:12px}
 .gt-card.tv .gs-t{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 16px;border-radius:14px;border:0;border-left:8px solid var(--c);background:#14244a}
@@ -1530,29 +1531,33 @@ function renderCal(){
     const fut=c.ter>HOY?`<i class="gt-fut${hs.length?'':' solo'}" style="left:${xh}%;width:${Math.max(x1-xh,.6)}%"></i>`:'';
     const hits=['q','s','t'].filter(k=>c.hit[k]&&c.hit[k]>=W0&&c.hit[k]<W1).map(k=>`<i class="gt-hit${k==='t'?' x':''}" style="left:${pc(c.hit[k])}%" title="${HT[k]} · ${fd(c.hit[k])}">${SYM[k]}</i>`).join('');
     const sub=c.fg==='ren'?((/HASTA(?: EL)? (\d{1,2}\/\d{1,2}\/\d{2,4})/.exec(normH(c.obs))||[])[1]?'hasta '+/HASTA(?: EL)? (\d{1,2}\/\d{1,2}\/\d{2,4})/.exec(normH(c.obs))[1]:''):c.fg==='gest'?c.gEtl:'';
-    const tip=[c.id+' · '+c.prov,'Vence '+fd(c.ter)+' ('+c.dias+' días)',dg?'Tiempo en gestión: '+dg+' días':'','Estado final: '+(c.finTxt||'en gestión'),c.obs?'Obs.: '+c.obs:''].filter(Boolean).join('\n');
+    const tip=[c.id+' · '+c.prov,c.nom?'Licitación: '+c.nom:'','Vence '+fd(c.ter)+' ('+c.dias+' días)',dg?'Tiempo en gestión: '+dg+' días':'','Estado final: '+(c.finTxt||'en gestión'),c.obs?'Obs.: '+c.obs:''].filter(Boolean).join('\n');
     window.CALD['r'+ri]=['Contrato '+c.id+' · '+c.prov,[c]];
-    html+=`<div class="gt-r" data-k="r${ri}"><div class="gl" style="--sc:${col}" title="${esc(tip)}"><b>${esc(c.id)}</b><span>${esc(c.prov)}</span></div><div class="gm" style="--c:${col}">${stripes}<i class="gt-today" style="left:${hoyP}%"></i>${past}${fut}${hits}<span class="gt-end${x1>78?' l':''}" style="left:${x1}%">${beyond?'hasta ':''}${fd(c.ter)}<em>${c.dias} d</em></span></div><div class="gr"><span class="gchip" style="--c:${col}">${FG[c.fg][0]}${sub?`<small>${esc(sub)}</small>`:''}</span></div></div>`});
+    html+=`<div class="gt-r" data-k="r${ri}" title="${esc(tip)}"><div class="gl" style="--sc:${col}"><b>${esc(c.id)}</b><span>${esc(c.prov)}</span></div><div class="gm" style="--c:${col}">${stripes}<i class="gt-today" style="left:${hoyP}%"></i>${past}${fut}${hits}<span class="gt-end${x1>78?' l':''}" style="left:${x1}%">${beyond?'hasta ':''}${fd(c.ter)}<em>${c.dias} d</em></span></div><div class="gr"><span class="gchip" style="--c:${col}">${FG[c.fg][0]}${sub?`<small>${esc(sub)}</small>`:''}</span></div></div>`});
   if(!rows.length)html+='<p class="note" style="padding:14px">No hay contratos con ese filtro.</p>';
   gt.innerHTML=html+'</div>';
-  tvChrome(rows.length);
+  TV.n=rows.length;tvChrome(rows.length);tvStatus();
   gt.querySelectorAll('.gt-mh,.gt-r').forEach(b=>b.onclick=()=>{const d=window.CALD[b.dataset.k];if(d&&d[1].length)openContrDetail(d[0],d[1])});
   document.getElementById('cal-leg').innerHTML=Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+'<span><b>1</b> aviso y solicitud de informe</span><span><b>2</b> entrega a licitaciones</span><span><b style="color:#D9534F">✕</b> aviso de término</span><span>Tramos por etapa (con sus días): <i style="background:#E39A2D"></i>aviso y solicitud de informe <i style="background:#7A56B8"></i>entregado a licitaciones · parte rayada: tiempo hasta el término, con el color del estado final</span><span><b style="color:var(--accent)">|</b> hoy</span>';
 }
-const GT={q:'',e:'',h:'max',g:'mes'},TV={on:false,page:0,pages:1,timer:null};
+const GT={q:'',e:'',h:'max',g:'mes'},TV={on:false,page:0,pages:1,timer:null,hover:false,paused:false};
 function tvChrome(n){const top=document.getElementById('tv-top'),ft=document.getElementById('tv-foot');if(!TV.on){top.innerHTML='';ft.innerHTML='';return}
   const now=new Date(),hh=now.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Santiago'}),dd=now.toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'America/Santiago'});
   let ago='';try{ago=' · actualizado hace '+Math.max(0,Math.round((Date.now()-lastAuto)/60000))+' min'}catch(e){}
   const HZ=GT.h==='max'?999:(+GT.h||90),et=GT.e===''?'todas las etapas':ETG[+GT.e];
-  top.innerHTML=`<div><h1>Contratos por vencer · ${HZ===90?'próximos 90 días':HZ===180?'próximos 6 meses':'hasta dic 2027'}</h1><div class="sub">Hospital de Villarrica · Gestión de Contratos · Etapa: <b style="color:#fff">${et}</b> · ${n} contratos</div></div><div style="display:flex;align-items:center"><div class="clock"><b>${hh}</b><span><i class="live"></i>${dd}${ago}</span></div><button type="button" class="exit" id="tv-exit">Salir ✕</button></div>`;
-  document.getElementById('tv-exit').onclick=()=>setTv(false);
-  ft.innerHTML=`<div class="lg">${Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>1 aviso y solicitud de informe</span><span>2 entrega a licitaciones</span><span>✕ aviso de término</span></div><div>Página ${TV.page+1} de ${TV.pages} · cambia cada 20 s <span class="dots">${Array.from({length:TV.pages},(_,i)=>`<i class="${i===TV.page?'on':''}"></i>`).join('')}</span></div>`}
+  top.innerHTML=`<div><h1>Contratos por vencer · ${HZ===90?'próximos 90 días':HZ===180?'próximos 6 meses':'hasta dic 2027'}</h1><div class="sub">Hospital de Villarrica · Gestión de Contratos · Etapa: <b style="color:#fff">${et}</b> · ${n} contratos</div></div><div style="display:flex;align-items:center"><div class="clock"><b>${hh}</b><span><i class="live"></i>${dd}${ago}</span></div><div class="tvnav"><button type="button" id="tv-prev" title="Página anterior (←)">◀</button><button type="button" id="tv-pause" title="Pausar / reanudar (espacio)">${TV.paused?'▶':'⏸'}</button><button type="button" id="tv-next" title="Página siguiente (→)">▶</button></div><button type="button" class="exit" id="tv-exit">Salir ✕</button></div>`;
+  document.getElementById('tv-exit').onclick=()=>setTv(false);document.getElementById('tv-prev').onclick=()=>tvGo(-1);document.getElementById('tv-next').onclick=()=>tvGo(1);document.getElementById('tv-pause').onclick=()=>{TV.paused=!TV.paused;tvChrome(n);tvStatus()};
+  ft.innerHTML=`<div class="lg">${Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>1 aviso y solicitud de informe</span><span>2 entrega a licitaciones</span><span>✕ aviso de término</span></div><div>Página ${TV.page+1} de ${TV.pages} · <span id="tv-st"></span> <span class="dots">${Array.from({length:TV.pages},(_,i)=>`<i class="${i===TV.page?'on':''}"></i>`).join('')}</span></div>`}
+function tvStatus(){const e=document.getElementById('tv-st');if(e)e.textContent=TV.paused?'en pausa':TV.hover?'en pausa mientras miras una licitación':'cambia cada 20 s'}
+function tvTimer(){clearInterval(TV.timer);TV.timer=setInterval(()=>{if(TV.pages>1&&!TV.paused&&!TV.hover){TV.page=(TV.page+1)%TV.pages;renderCal()}else tvChrome(TV.n||0)},20000)}
+function tvGo(d){if(!TV.on||TV.pages<2)return;TV.page=(TV.page+d+TV.pages)%TV.pages;renderCal();tvTimer()}
 function setTv(on){TV.on=on;TV.page=0;const c=document.getElementById('gt-card');c.classList.toggle('tv',on);document.documentElement.style.overflow=on?'hidden':'';clearInterval(TV.timer);
-  if(on){TV.timer=setInterval(()=>{if(TV.pages>1)TV.page=(TV.page+1)%TV.pages;renderCal()},20000);if(c.requestFullscreen&&!document.fullscreenElement)c.requestFullscreen().catch(()=>{})}
+  if(on){TV.paused=false;TV.hover=false;tvTimer();if(c.requestFullscreen&&!document.fullscreenElement)c.requestFullscreen().catch(()=>{})}
   else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   renderCal()}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&TV.on)setTv(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&TV.on)setTv(false)});
+document.addEventListener('keydown',e=>{if(!TV.on)return;if(e.key==='Escape')setTv(false);else if(e.key==='ArrowRight'||e.key==='PageDown')tvGo(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')tvGo(-1);else if(e.key===' '){e.preventDefault();TV.paused=!TV.paused;tvChrome(TV.n||0);tvStatus()}});
+(()=>{const g=document.getElementById('gt');g.addEventListener('mouseover',e=>{if(!TV.on)return;const h=!!e.target.closest('.gt-r');if(h!==TV.hover){TV.hover=h;tvStatus()}});g.addEventListener('mouseleave',()=>{if(TV.hover){TV.hover=false;tvStatus()}})})();
 window.addEventListener('resize',()=>{if(TV.on)renderCal()});
 
 
