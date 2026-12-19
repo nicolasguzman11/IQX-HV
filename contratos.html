@@ -369,7 +369,7 @@ table.vg tr.nov .vg-id b::after{content:' · ' attr(data-etq);font-weight:500;co
 .gt-sep{padding:11px 14px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(90deg,var(--vg1),transparent 85%);border-left:5px solid var(--accent)}
 .gt-r:nth-of-type(even) .gl{background:color-mix(in srgb,var(--surface) 96%,var(--accent))}
 .gt-rep{margin-left:auto;font:700 13px var(--fb);padding:7px 16px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}.gt-rep:hover{background:var(--accent);color:#fff}.gt-rep[disabled]{opacity:.5;cursor:default}
-.gt-key{margin-left:auto;font:600 12.5px var(--fb);color:var(--muted);white-space:nowrap}.gt-key b{color:var(--ink);font-size:14px;margin-left:8px}.gt-key b:first-child{margin-left:0}.gt-key+.gt-pres{margin-left:14px}
+.gt-key{margin-left:auto;font:600 12.5px var(--fb);color:var(--muted);white-space:nowrap}.gt-key .kd{display:inline-block;width:20px;height:20px;border-radius:50%;background:#fff;border:2.5px solid var(--c,#1b2740);color:#1b2740;font:800 11px/15px Arial,sans-serif;font-style:normal;text-align:center;margin:0 5px 0 12px;vertical-align:-5px}.gt-key .kd:first-child{margin-left:0}.gt-key .kd.x{border-color:#D9534F;color:#D9534F}.gt-key b{color:var(--ink);font-size:14px;margin-left:8px}.gt-key b:first-child{margin-left:0}.gt-key+.gt-pres{margin-left:14px}
 .gt-pres{margin-left:auto;font:600 13px var(--fb);padding:8px 16px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
 .gt-sum{display:none;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 12px}.gt-card.tv .gt-sum{display:grid}
 .gs-t{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1.5px solid var(--line);border-top:5px solid var(--c);border-radius:14px;text-align:center;padding:10px 6px;transition:background .15s,border-color .15s}
@@ -386,7 +386,7 @@ table.vg tr.nov .vg-id b::after{content:' · ' attr(data-etq);font-weight:500;co
 .gt-past{background:var(--c);border-radius:16px 0 0 16px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden}.gt-past b{font:700 12px var(--fb);color:#fff;padding-right:26px;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .gt-gap{position:absolute;top:26px;height:0;border-top:3px dotted var(--c);opacity:.6;z-index:1}
 .gt-fut{border:2px solid var(--c);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,transparent) 0 7px,transparent 7px 13px);border-radius:0 16px 16px 0}.gt-fut.solo{border-radius:16px}
-.gt-hit{position:absolute;top:17px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--surface);border:2px solid var(--ink);font:700 11px/16px var(--fb);font-style:normal;text-align:center;color:var(--ink);z-index:3}.gt-hit.x{border-color:#D9534F;color:#D9534F}
+.gt-hit{position:absolute;top:15px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:2.5px solid #1b2740;font:800 13px/19px Arial,Helvetica,sans-serif;font-style:normal;text-align:center;color:#1b2740;z-index:3;box-shadow:0 2px 5px rgba(0,0,0,.35)}.gt-hit.x{border-color:#D9534F;color:#D9534F}
 .gt-end{background:color-mix(in srgb,var(--surface) 92%,transparent);padding:1px 7px;border-radius:7px;z-index:4}
 .gt-sep em{font-style:normal;font-weight:600;color:var(--muted);margin-left:10px;text-transform:none;letter-spacing:0}
 
@@ -407,7 +407,7 @@ table.vg tr.nov .vg-id b::after{content:' · ' attr(data-etq);font-weight:500;co
 .gt-card.tv .gt{min-width:0 !important;width:100%}
 .gt-card.tv .gt-r{height:64px}.gt-card.tv .gt-r .gl b{font-size:clamp(16px,1.3vw,23px)}.gt-card.tv .gt-r .gl span{font-size:clamp(12px,.95vw,17px)}
 .gt-card.tv .gt-past,.gt-card.tv .gt-fut{top:19px;height:26px}.gt-card.tv .gt-past b{font-size:14px}
-.gt-card.tv .gt-hit{top:22px;width:24px;height:24px;margin-left:-12px;font-size:13px;line-height:20px;background:#0c1730;border-color:#fff;color:#fff}
+.gt-card.tv .gt-hit{top:18px;width:28px;height:28px;margin-left:-14px;font-size:15px;line-height:22px}
 .gt-card.tv .gt-end{top:4px;font-size:15px;font-weight:700}.gt-card.tv .gt-gap{top:32px}
 .gt-card.tv .gchip{font-size:clamp(13px,1.1vw,19px)}.gt-card.tv .gt-sep{font-size:clamp(14px,1.1vw,18px)}
 .gt-card.tv .gt-today{background:rgba(255,107,97,.45);box-shadow:none}
@@ -651,7 +651,7 @@ tr.total td{font-weight:600;background:var(--surface-2)}
   <div class="sec-label">Carta Gantt · vencimientos</div>
   <div class="card gt-card" id="gt-card">
     <div class="tv-top" id="tv-top"></div>
-    <div class="vg-tools"><input type="search" id="gt-q" placeholder="Buscar ID, proveedor o contrato" aria-label="Buscar"><label>Etapa <select id="gt-f"><option value="">Todas</option><option value="0">Sin gestión</option><option value="1">Informe solicitado</option><option value="2">Propuesta enviada</option><option value="3">Entregado a licitaciones</option><option value="4">Cerrado</option></select></label><label>Agrupar <select id="gt-g"><option value="mes">Por mes de término</option><option value="et">Por etapa de gestión</option></select></label><label>Horizonte <select id="gt-h"><option value="max">Hasta dic 2027</option><option value="90">Próximos 90 días</option><option value="180">Próximos 6 meses</option></select></label><span class="hint" id="gt-n"></span><span class="gt-key"><b>①</b> Aviso y solicitud de informe <b>②</b> Propuesta enviada <b>③</b> Entrega a licitaciones <b style="color:#D9534F">✕</b> Aviso de término</span><button type="button" class="gt-pres" id="gt-pres">📺 Modo TV</button></div>
+    <div class="vg-tools"><input type="search" id="gt-q" placeholder="Buscar ID, proveedor o contrato" aria-label="Buscar"><label>Etapa <select id="gt-f"><option value="">Todas</option><option value="0">Sin gestión</option><option value="1">Aviso y solicitud de informe</option><option value="2">Entregado a licitaciones</option><option value="3">Cerrado</option></select></label><label>Agrupar <select id="gt-g"><option value="mes">Por mes de término</option><option value="et">Por etapa de gestión</option></select></label><label>Horizonte <select id="gt-h"><option value="max">Hasta dic 2027</option><option value="90">Próximos 90 días</option><option value="180">Próximos 6 meses</option></select></label><span class="hint" id="gt-n"></span><span class="gt-key"><i class="kd" style="--c:#E39A2D">1</i> Aviso y solicitud de informe <i class="kd" style="--c:#7A56B8">2</i> Entrega a licitaciones <i class="kd x">✕</i> Aviso de término</span><button type="button" class="gt-pres" id="gt-pres">📺 Modo TV</button></div>
     <div class="gt-sum" id="gt-sum"></div>
     <div class="gt-wrap" id="gt"></div>
     <div class="tv-foot" id="tv-foot"></div>
@@ -1207,8 +1207,8 @@ const DEFS=[
  ['Contratos','Licitaciones vigentes','N° de ID de licitación distintos con al menos un contrato vigente','Indicador global: una licitación puede tener uno o más proveedores, y cada proveedor es un contrato. Todos los indicadores y gráficos cuentan licitaciones; el detalle se muestra por proveedor.','N° de licitaciones'],
  ['Contratos','Vigente / historial','Vigente: término actual ≥ hoy · Historial: término actual ya pasó','Los vencidos se guardan como historial y no entran al análisis.','N° de contratos'],
  ['Contratos','Estado del contrato','Crítico total (≤30 días y ≤1 mes de saldo) · Crítico por saldo (≤2 meses) · Crítico por días (≤30 días) · Sin saldo con vigencia · Sin consumo con vigencia · Seguimiento (≤90 días o ≤4 meses de saldo) · OK','Saldo en meses = saldo $ ÷ gasto mensual $ (fuente: BD CONTRATOS). Una licitación toma el estado más grave entre sus proveedores.','Categoría'],
- ['Contratos','Aviso registrado','Alguna fecha en INFO CONTRATOS (solicitud de informe, envío de propuesta, entrega de informes o aviso de término) desde la Fecha Inicio del contrato (BD CONTRATOS) en adelante','Si un ID ya tiene filas en INFO CONTRATOS, se usa solo esa hoja; los ID que aún no están ahí usan el registro anterior de ESTADO CONTRATOS (fechas y comentarios).','Sí / No, fecha y tipo del último aviso'],
- ['Contratos','Etapa de renovación','Última etapa con fecha en INFO CONTRATOS: informe solicitado → propuesta enviada → informes entregados → término avisado','Muestra en qué punto va la gestión de cada contrato próximo a vencer.','Etapa'],
+ ['Contratos','Aviso registrado','Alguna fecha en INFO CONTRATOS (aviso y solicitud de informe, entrega de informes o aviso de término) desde la Fecha Inicio del contrato (BD CONTRATOS) en adelante','Si un ID ya tiene filas en INFO CONTRATOS, se usa solo esa hoja; los ID que aún no están ahí usan el registro anterior de ESTADO CONTRATOS (fechas y comentarios).','Sí / No, fecha y tipo del último aviso'],
+ ['Contratos','Etapa de renovación','Última etapa con fecha en INFO CONTRATOS: aviso y solicitud de informe → informes entregados a licitaciones → cierre con estado final','Muestra en qué punto va la gestión de cada contrato próximo a vencer.','Etapa'],
  ['Contratos','Prioridad de aviso','1 Crítico sin aviso → 2 Crítico avisado → 3 Seguimiento sin aviso → 4 Seguimiento avisado → 5 Sin urgencia; dentro de cada grupo, menor cobertura primero (mín. entre días al término y meses de saldo × 30)','Ordena qué licitaciones hay que avisar primero; cada licitación toma la prioridad de su contrato más urgente.','Orden']
 ];
 document.getElementById('defs').innerHTML=DEFS.filter(d=>EDITION==='interno'||!/por responsable/.test(d[1])).map(d=>`<div class="def"><div class="tag">${d[0]}</div><h4>${d[1]}</h4><code>${d[2]}</code><p>${d[3]}</p><div class="src">Unidad: ${d[4]}</div></div>`).join('');
@@ -1348,8 +1348,8 @@ function parseBD(rows){
 // INFO CONTRATOS: una fila por contrato y ciclo, con una fecha por etapa
 // Estado final (INFO CONTRATOS, última columna) → grupos
 const FG={gest:['En gestión','#E39A2D'],ren:['Renovado','#2E9E6B'],rech:['Renovación rechazada','#D9534F'],sinren:['Sin renovación','#B5443F'],fin:['Finalizado','#8794A8']};
-const ETG=['Sin gestión','Informe solicitado','Propuesta enviada','Entregado a licitaciones','Cerrado'],ETG_COL=['#8794A8','#E39A2D','#2F6FB5','#7A56B8','#2E9E6B'];
-function finGrupo(t){const s=normH(t||'');if(!s||/GESTION|PROCESO|PENDIENTE|REVISAR/.test(s))return 'gest';
+const ETG=['Sin gestión','Aviso y solicitud de informe','Entregado a licitaciones','Cerrado'],ETG_COL=['#8794A8','#E39A2D','#7A56B8','#2E9E6B'];
+function finGrupo(t){const s=normH(t||'');if(!s||/GESTION|PROCESO|PENDIENTE|REVISAR|CORREO|REENVIA|SEGUN NECESIDAD|TRATO DIRECTO|AUMENTO/.test(s))return 'gest';
   if(/RECHAZ|NO RENOVAD|NO APROB|PRORROGA NO/.test(s))return 'rech';
   if(/NO TIENE RENOV|SIN RENOV|NO PRORROG|NO RENOV/.test(s))return 'sinren';
   if(/FINALIZ|TERMINO DE CONTRATO|CERRAD/.test(s))return 'fin';
@@ -1390,8 +1390,11 @@ function loadContratos(wb){CONTR_ERR='';
     const inf=[...INFO.values()].filter(i=>i.id===x.id&&matchP(i.prov)).sort((a,b)=>b.ix-a.ix)[0]||null;x.info=inf;
     const done=inf?ETAPAS.filter(([k])=>inf.f[k]&&(!lim||inf.f[k]>=lim)):[];x.etapa=done.length?done[done.length-1][2]:(x.ult?'Aviso registrado':'Sin gestión');x.nEtapas=done.length;
     x.estLic=inf?inf.est:'';x.dec=inf?inf.dec:'';
-    {const hit={};if(inf)['q','r','s','t'].forEach(k=>{if(inf.f[k]&&(!lim||inf.f[k]>=lim))hit[k]=inf.f[k]});
-     x.hit=hit;x.finTxt=inf?inf.fin:'';x.obs=inf?inf.obs:'';x.fg=finGrupo(x.finTxt);x.fgl=FG[x.fg][0];x.gEt=x.fg!=='gest'?4:hit.s?3:hit.r?2:hit.q?1:0;x.gEtl=ETG[x.gEt]}
+    {const hit={};if(inf)['q','s','t'].forEach(k=>{if(inf.f[k]&&(!lim||inf.f[k]>=lim))hit[k]=inf.f[k]});
+     x.hit=hit;x.finTxt=inf?inf.fin:'';x.obs=inf?inf.obs:'';x.fg=finGrupo(x.finTxt);x.fgl=FG[x.fg][0];
+     const ult=Math.max(0,...Object.values(hit).map(d=>d.getTime()));if(ult&&ult<HOY.getTime()-180*864e5){for(const k in hit)delete hit[k]}
+     if(hit.t&&!['rech','sinren','fin'].includes(x.fg))delete hit.t;
+     x.gEt=x.fg!=='gest'?3:hit.s?2:hit.q?1:0;x.gEtl=ETG[x.gEt]}
     x.prio=x.hist?7:x.final==='CRITICO'?(x.ult?2:1):x.final==='SEGUIMIENTO'?(x.ult?4:3):x.final==='CERRADO'?6:5});
   CONTR=pc.rows;CONTR.forEach(c=>c.mec=mecanismo(c.id))}
 const PRIO_LBL={1:'Crítico sin aviso',2:'Crítico avisado',3:'Seguimiento sin aviso',4:'Seguimiento avisado',5:'Sin urgencia',6:'Cerrado',7:'Vencido (historial)'};
@@ -1515,17 +1518,17 @@ function renderCal(){
     return `<button class="gt-mh${i%2?' alt':''}" data-k="${k}" style="${bands[i]}" title="Ver detalle del mes"><span class="gy">${MN[m.getMonth()]} ${m.getFullYear()}</span><span class="gn">${nl}</span>${sa?`<span class="gs">${sa} sin aviso</span>`:'<span class="gs okk">'+(nl?'todas avisadas':'—')+'</span>'}<i class="heat" style="--o:${Math.max(.08,nl/mxl)}"></i></button>`}).join('');
   const hoyP=pc(HOY),stripes=months.map((m,i)=>`<div class="gt-st${i%2?' alt':''}" style="${bands[i]}"></div>`).join('');
   let html=`<div class="gt" style="--tw:${HZ<=90?720:HZ<=180?1300:2200}px;min-width:calc(var(--lw) + var(--tw) + 172px)"><div class="gt-h"><div class="gl">Licitación · proveedor</div><div class="gm">${mh}<span class="gt-todaylab" style="left:${hoyP}%">Hoy</span></div><div class="gr">Estado final</div></div>`;
-  const gk=c=>GT.g==='et'?c.gEt:c.ter.getFullYear()*12+c.ter.getMonth();let lastG=-1;const SYM={q:'①',r:'②',s:'③',t:'✕'},HT={q:'Aviso y solicitud de informe al referente',r:'Envío de propuesta al proveedor',s:'Entrega de informes a licitaciones',t:'Aviso de término'};
+  const gk=c=>GT.g==='et'?c.gEt:c.ter.getFullYear()*12+c.ter.getMonth();let lastG=-1;const SYM={q:'1',s:'2',t:'✕'},HT={q:'Aviso y solicitud de informe al referente',s:'Entrega de informes a licitaciones',t:'Aviso de término'};
   vis.forEach((c,ri0)=>{const ri=ri0+off;
     if(gk(c)!==lastG){lastG=gk(c);const n=rows.filter(x=>gk(x)===lastG).length;html+=GT.g==='et'?`<div class="gt-sep" style="border-left-color:${ETG_COL[c.gEt]}">${ETG[c.gEt]}<em>${n} contratos</em></div>`:`<div class="gt-sep">${MN[c.ter.getMonth()]} ${c.ter.getFullYear()}<em>${n} contratos</em></div>`}
-    const col=FG[c.fg][1],first=['q','r','s'].map(k=>c.hit[k]).filter(Boolean).sort((a,b)=>a-b)[0];
-    const xh=pc(HOY),x1=pc(c.ter),beyond=c.ter>=W1,fin=c.gEt===4?Math.min(lastHit(c),HOY.getTime()):HOY.getTime();
+    const col=FG[c.fg][1],first=['q','s'].map(k=>c.hit[k]).filter(Boolean).sort((a,b)=>a-b)[0];
+    const xh=pc(HOY),x1=pc(c.ter),beyond=c.ter>=W1,fin=c.gEt===3?Math.min(lastHit(c),HOY.getTime()):HOY.getTime();
     const dg=first?Math.max(0,Math.round((fin-first)/DAY)):0,twp=HZ<=90?720:HZ<=180?1300:2200;
-    const hs=['q','r','s'].filter(k=>c.hit[k]&&c.hit[k]<HOY).map(k=>[k,c.hit[k].getTime()]).sort((a,b)=>a[1]-b[1]),SG={q:['Informe solicitado al referente',1],r:['Propuesta enviada al proveedor',2],s:['Entregado a licitaciones',3]};
-    const past=hs.map(([k,t],ix)=>{const e=ix<hs.length-1?hs[ix+1][1]:HOY.getTime(),last=ix===hs.length-1,l=pc(new Date(t)),w=pc(new Date(e))-l,d=Math.round((e-t)/DAY),px=w/100*twp,sc=last&&c.gEt===4?col:ETG_COL[SG[k][1]];
-      return w>0?`<i class="gt-seg${ix?'':' f'}${last?' l':''}" style="left:${l}%;width:${w}%;--sc:${sc}" title="${last&&c.gEt===4?esc('Estado final: '+(c.finTxt||'')+' · '):''}${SG[k][0]}: ${d} días (${fd(new Date(t))} → ${last?(c.gEt===4?'hoy':'hoy'):fd(new Date(e))})">${px>=46?`<b>${d} d</b>`:''}</i>`:''}).join('');
+    const hs=['q','s'].filter(k=>c.hit[k]&&c.hit[k]<HOY).map(k=>[k,c.hit[k].getTime()]).sort((a,b)=>a[1]-b[1]),SG={q:['Aviso y solicitud de informe',1,'Aviso'],s:['Entregado a licitaciones',2,'Entrega']};
+    const past=hs.map(([k,t],ix)=>{const e=ix<hs.length-1?hs[ix+1][1]:HOY.getTime(),last=ix===hs.length-1,l=pc(new Date(Math.max(t,W0.getTime()))),w=pc(new Date(e))-l,d=Math.round((e-t)/DAY),px=w/100*twp,sc=ETG_COL[SG[k][1]];
+      return w>0?`<i class="gt-seg${ix?'':' f'}${last?' l':''}" style="left:${l}%;width:${w}%;--sc:${sc}" title="${last&&c.gEt===3?esc('Estado final: '+(c.finTxt||'')+' · '):''}${SG[k][0]}: ${d} días (${fd(new Date(t))} → ${last?(c.gEt===3?'hoy':'hoy'):fd(new Date(e))})">${px>=150?`<b>${SG[k][2]} · ${d} d</b>`:px>=46?`<b>${d} d</b>`:''}</i>`:''}).join('');
     const fut=c.ter>HOY?`<i class="gt-fut${hs.length?'':' solo'}" style="left:${xh}%;width:${Math.max(x1-xh,.6)}%"></i>`:'';
-    const hits=['q','r','s','t'].filter(k=>c.hit[k]&&c.hit[k]>=W0&&c.hit[k]<W1).map(k=>`<i class="gt-hit${k==='t'?' x':''}" style="left:${pc(c.hit[k])}%" title="${HT[k]} · ${fd(c.hit[k])}">${SYM[k]}</i>`).join('');
+    const hits=['q','s','t'].filter(k=>c.hit[k]&&c.hit[k]>=W0&&c.hit[k]<W1).map(k=>`<i class="gt-hit${k==='t'?' x':''}" style="left:${pc(c.hit[k])}%" title="${HT[k]} · ${fd(c.hit[k])}">${SYM[k]}</i>`).join('');
     const sub=c.fg==='ren'?((/HASTA(?: EL)? (\d{1,2}\/\d{1,2}\/\d{2,4})/.exec(normH(c.obs))||[])[1]?'hasta '+/HASTA(?: EL)? (\d{1,2}\/\d{1,2}\/\d{2,4})/.exec(normH(c.obs))[1]:''):c.fg==='gest'?c.gEtl:'';
     const tip=[c.id+' · '+c.prov,'Vence '+fd(c.ter)+' ('+c.dias+' días)',dg?'Tiempo en gestión: '+dg+' días':'','Estado final: '+(c.finTxt||'en gestión'),c.obs?'Obs.: '+c.obs:''].filter(Boolean).join('\n');
     window.CALD['r'+ri]=['Contrato '+c.id+' · '+c.prov,[c]];
@@ -1534,7 +1537,7 @@ function renderCal(){
   gt.innerHTML=html+'</div>';
   tvChrome(rows.length);
   gt.querySelectorAll('.gt-mh,.gt-r').forEach(b=>b.onclick=()=>{const d=window.CALD[b.dataset.k];if(d&&d[1].length)openContrDetail(d[0],d[1])});
-  document.getElementById('cal-leg').innerHTML=Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+'<span><b>①</b> aviso y solicitud de informe</span><span><b>②</b> propuesta al proveedor</span><span><b>③</b> entrega a licitaciones</span><span><b style="color:#D9534F">✕</b> aviso de término</span><span>tramos de color: <i style="background:#E39A2D"></i>informe solicitado <i style="background:#2F6FB5"></i>propuesta enviada <i style="background:#7A56B8"></i>entregado a licitaciones · rayada: tiempo hasta el término (color = estado final)</span><span><b style="color:var(--accent)">|</b> hoy</span>';
+  document.getElementById('cal-leg').innerHTML=Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+'<span><b>1</b> aviso y solicitud de informe</span><span><b>2</b> entrega a licitaciones</span><span><b style="color:#D9534F">✕</b> aviso de término</span><span>Tramos por etapa (con sus días): <i style="background:#E39A2D"></i>aviso y solicitud de informe <i style="background:#7A56B8"></i>entregado a licitaciones · parte rayada: tiempo hasta el término, con el color del estado final</span><span><b style="color:var(--accent)">|</b> hoy</span>';
 }
 const GT={q:'',e:'',h:'max',g:'mes'},TV={on:false,page:0,pages:1,timer:null};
 function tvChrome(n){const top=document.getElementById('tv-top'),ft=document.getElementById('tv-foot');if(!TV.on){top.innerHTML='';ft.innerHTML='';return}
@@ -1543,7 +1546,7 @@ function tvChrome(n){const top=document.getElementById('tv-top'),ft=document.get
   const HZ=GT.h==='max'?999:(+GT.h||90),et=GT.e===''?'todas las etapas':ETG[+GT.e];
   top.innerHTML=`<div><h1>Contratos por vencer · ${HZ===90?'próximos 90 días':HZ===180?'próximos 6 meses':'hasta dic 2027'}</h1><div class="sub">Hospital de Villarrica · Gestión de Contratos · Etapa: <b style="color:#fff">${et}</b> · ${n} contratos</div></div><div style="display:flex;align-items:center"><div class="clock"><b>${hh}</b><span><i class="live"></i>${dd}${ago}</span></div><button type="button" class="exit" id="tv-exit">Salir ✕</button></div>`;
   document.getElementById('tv-exit').onclick=()=>setTv(false);
-  ft.innerHTML=`<div class="lg">${Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>① aviso y solicitud de informe</span><span>② propuesta proveedor</span><span>③ entrega licitaciones</span><span>✕ aviso término</span></div><div>Página ${TV.page+1} de ${TV.pages} · cambia cada 20 s <span class="dots">${Array.from({length:TV.pages},(_,i)=>`<i class="${i===TV.page?'on':''}"></i>`).join('')}</span></div>`}
+  ft.innerHTML=`<div class="lg">${Object.values(FG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>1 aviso y solicitud de informe</span><span>2 entrega a licitaciones</span><span>✕ aviso de término</span></div><div>Página ${TV.page+1} de ${TV.pages} · cambia cada 20 s <span class="dots">${Array.from({length:TV.pages},(_,i)=>`<i class="${i===TV.page?'on':''}"></i>`).join('')}</span></div>`}
 function setTv(on){TV.on=on;TV.page=0;const c=document.getElementById('gt-card');c.classList.toggle('tv',on);document.documentElement.style.overflow=on?'hidden':'';clearInterval(TV.timer);
   if(on){TV.timer=setInterval(()=>{if(TV.pages>1)TV.page=(TV.page+1)%TV.pages;renderCal()},20000);if(c.requestFullscreen&&!document.fullscreenElement)c.requestFullscreen().catch(()=>{})}
   else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
@@ -1621,20 +1624,20 @@ function descargarReporteGeneral(){
     doc.setFillColor(col[0],col[1],col[2]);doc.roundedRect(x,27,kw,1.6,.8,.8,'F');
     doc.setFont('helvetica','bold');doc.setFontSize(24);doc.setTextColor(col[0],col[1],col[2]);doc.text(String(v),cx,40,{align:'center'});
     doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90,103,120);doc.text(t,cx,46.5,{align:'center'})});
-  const fh=k=>c=>c.hit&&c.hit[k]?fd(c.hit[k]):'';const body=R.rows.map(c=>[c.id,c.prov,fd(c.ter),String(c.dias),fh('q')(c),fh('r')(c),fh('s')(c),fh('t')(c),c.fgl,c.obs||'']);
+  const fh=k=>c=>c.hit&&c.hit[k]?fd(c.hit[k]):'';const body=R.rows.map(c=>[c.id,c.prov,fd(c.ter),String(c.dias),fh('q')(c),fh('s')(c),fh('t')(c),c.fgl,c.obs||'']);
   if(!body.length)body.push(['Sin contratos que venzan en los próximos '+R.dias+' días','','','','','','','','','']);
-  {const gw=(W-28-5)/2,y0=55,hh=30;
+  {const gw=(W-28-5)/2,y0=55,hh=37;
     const b1=R.rows.filter(c=>c.dias<=30).length,b2=R.rows.filter(c=>c.dias>30&&c.dias<=60).length,b3=R.rows.filter(c=>c.dias>60).length;
     pdfPanel(doc,14,y0,gw,hh,'Cuándo vencen');pdfBarraApilada(doc,19,y0+11,gw-10,8,[{v:b1,l:'0 a 30 días',c:[201,81,74]},{v:b2,l:'31 a 60 días',c:[224,123,46]},{v:b3,l:'61 a 90 días',c:[47,111,181]}],R.rows.length);
     pdfPanel(doc,14+gw+5,y0,gw,hh,'Etapa de gestión');pdfBarraApilada(doc,14+gw+10,y0+11,gw-10,8,ETG.map((e,i)=>({v:R.et[i],l:e,c:hexRgb(ETG_COL[i])})),R.rows.length)}
-  pdfGantt(doc,W,H,92);
+  pdfGantt(doc,W,H,98);
   doc.addPage();doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(20,33,61);doc.text('Detalle de contratos por vencer ('+R.dias+' días)',14,16);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90,103,120);doc.text('Fechas de cada etapa y estado final según INFO CONTRATOS · término de contrato según BD CONTRATOS',14,21);
-  doc.autoTable({startY:25,head:[['ID licitación','Proveedor','Término','Días','Solicitud informe a referente','Envío propuesta a proveedor','Entrega a licitaciones','Aviso de término','Estado final','Observaciones']],body,
+  doc.autoTable({startY:25,head:[['ID licitación','Proveedor','Término','Días','Aviso y solicitud de informe','Entrega a licitaciones','Aviso de término','Estado final','Observaciones']],body,
     theme:'grid',styles:{font:'helvetica',fontSize:7.8,cellPadding:1.6,textColor:[30,41,59],lineColor:[217,222,231],lineWidth:.1,overflow:'linebreak',valign:'middle'},
     headStyles:{fillColor:[20,33,61],textColor:255,fontStyle:'bold',fontSize:7.5,halign:'center'},alternateRowStyles:{fillColor:[248,250,252]},
-    columnStyles:{0:{cellWidth:24},1:{cellWidth:40},2:{cellWidth:19,halign:'center'},3:{cellWidth:10,halign:'center'},4:{cellWidth:22,halign:'center'},5:{cellWidth:22,halign:'center'},6:{cellWidth:22,halign:'center'},7:{cellWidth:20,halign:'center'},8:{cellWidth:30,halign:'center',fontStyle:'bold'},9:{cellWidth:'auto'}},
+    columnStyles:{0:{cellWidth:24},1:{cellWidth:40},2:{cellWidth:19,halign:'center'},3:{cellWidth:10,halign:'center'},4:{cellWidth:26,halign:'center'},5:{cellWidth:24,halign:'center'},6:{cellWidth:22,halign:'center'},7:{cellWidth:30,halign:'center',fontStyle:'bold'},8:{cellWidth:'auto'}},
     didParseCell:h=>{if(h.section!=='body')return;const c=R.rows[h.row.index];if(!c)return;
-      if(h.column.index===8){const col=hexRgb(FG[c.fg][1]);h.cell.styles.textColor=col;h.cell.styles.fillColor=col.map(v=>Math.round(v+(255-v)*.86))}
+      if(h.column.index===7){const col=hexRgb(FG[c.fg][1]);h.cell.styles.textColor=col;h.cell.styles.fillColor=col.map(v=>Math.round(v+(255-v)*.86))}
       if(h.column.index===3&&c.dias<=30){h.cell.styles.textColor=[185,56,48];h.cell.styles.fontStyle='bold'}},
     margin:{left:14,right:14,bottom:14,top:14}});
   // ---- Parte 2: reporte de validación y órdenes de compra (misma versión del reporte mensual)
@@ -1657,7 +1660,7 @@ function pdfGantt(doc,W,H,y0){
   const lw=78,rw=30,ax=14+lw+2,aw=W-14-ax-rw-2,rh=4.8,X=d=>ax+aw*Math.max(0,Math.min(TOT,d+PAS))/TOT,MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
   const dd=d=>Math.round((d-HOY)/864e5),tint=(c,k)=>c.map(v=>Math.round(v+(255-v)*k));
   const cab=(y)=>{doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(20,33,61);doc.text('Carta Gantt · gestión de contratos por vencer ('+DIAS+' días)',14,y);
-    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90,103,120);doc.text(R.length+' contratos agrupados por etapa de gestión · barra sólida: gestión transcurrida · barra clara: tiempo hasta el término',14,y+5);doc.text('Círculos: 1 aviso y solicitud de informe al referente · 2 envío de propuesta al proveedor · 3 entrega de informes a licitaciones · x aviso de término',14,y+9.5)};
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90,103,120);doc.text(R.length+' contratos agrupados por etapa de gestión · tramos de color: naranjo = aviso y solicitud de informe, morado = entregado a licitaciones · parte clara: tiempo hasta el término',14,y+5);doc.text('Círculos: 1 aviso y solicitud de informe al referente · 2 entrega de informes a licitaciones · x aviso de término (el color de la parte clara es el estado final)',14,y+9.5)};
   const eje=(y)=>{doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(20,33,61);doc.text('Licitación · proveedor',14,y+3.5);doc.text('Estado final',ax+aw+rw/2+2,y+3.5,{align:'center'});
     for(let d=-30;d<=DIAS;d+=15){const dt=new Date(HOY.getTime()+d*864e5);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(90,103,120);doc.text(String(dt.getDate()).padStart(2,'0')+' '+MN[dt.getMonth()],X(d),y+3.5,{align:'center'})}}
   const leyenda=()=>{let x=14;const y=H-8;doc.setFont('helvetica','normal');doc.setFontSize(8);Object.values(FG).forEach(([t,h])=>{const c=hexRgb(h);doc.setFillColor(c[0],c[1],c[2]);doc.rect(x,y-2.6,3.2,3.2,'F');doc.setTextColor(60,72,90);doc.text(t,x+5,y);x+=doc.getTextWidth(t)+13})};
@@ -1674,11 +1677,11 @@ function pdfGantt(doc,W,H,y0){
     const col=hexRgb(FG[c.fg][1]);
     doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(20,33,61);doc.text(c.id,14.5,cy+3);
     doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(90,103,120);doc.text(pdfRec(doc,c.prov,lw-27),42,cy+3);
-    const first=['q','r','s'].map(k=>c.hit[k]).filter(Boolean).sort((a,b)=>a-b)[0],xh=X(0),x1=Math.max(X(Math.min(c.dias,DIAS)),xh+1.2);
-    if(first&&first<HOY){const xs=X(dd(first));doc.setFillColor(col[0],col[1],col[2]);doc.rect(xs,cy+.7,xh-xs,rh-1.8,'F')}
+    const xh=X(0),x1=Math.max(X(Math.min(c.dias,DIAS)),xh+1.2),hs2=['q','s'].filter(k=>c.hit[k]&&c.hit[k]<HOY).map(k=>[k,c.hit[k]]).sort((a,b)=>a[1]-b[1]);
+    hs2.forEach(([k,d],ix)=>{const xs=X(Math.max(-PAS,dd(d))),xe=ix<hs2.length-1?X(Math.max(-PAS,dd(hs2[ix+1][1]))):xh,sc=hexRgb(ETG_COL[k==='q'?1:2]);if(xe>xs){doc.setFillColor(sc[0],sc[1],sc[2]);doc.rect(xs,cy+.7,xe-xs,rh-1.8,'F');const nd=Math.round((((ix<hs2.length-1?hs2[ix+1][1]:HOY))-d)/864e5);if(xe-xs>9){doc.setFont('helvetica','bold');doc.setFontSize(6);doc.setTextColor(255,255,255);doc.text(nd+' d',(xs+xe)/2,cy+3.2,{align:'center'})}}});
     const lt=tint(col,.62);doc.setFillColor(lt[0],lt[1],lt[2]);doc.rect(xh,cy+.7,x1-xh,rh-1.8,'F');
-    ['q','r','s','t'].forEach((k,i)=>{const d=c.hit[k];if(!d||dd(d)<-PAS||dd(d)>DIAS)return;const hx=X(dd(d));doc.setDrawColor(k==='t'?201:20,k==='t'?81:33,k==='t'?74:61);doc.setFillColor(255,255,255);doc.setLineWidth(.25);doc.circle(hx,cy+rh/2-.2,1.45,'FD');
-      doc.setFont('helvetica','bold');doc.setFontSize(5);doc.setTextColor(k==='t'?201:20,k==='t'?81:33,k==='t'?74:61);doc.text(k==='t'?'x':String(i+1),hx,cy+rh/2+.5,{align:'center'})});
+    ['q','s','t'].forEach((k,i)=>{const d=c.hit[k];if(!d||dd(d)<-PAS||dd(d)>DIAS)return;const hx=X(dd(d));doc.setDrawColor(k==='t'?201:20,k==='t'?81:33,k==='t'?74:61);doc.setFillColor(255,255,255);doc.setLineWidth(.25);doc.circle(hx,cy+rh/2-.2,1.45,'FD');
+      doc.setFont('helvetica','bold');doc.setFontSize(5);doc.setTextColor(k==='t'?201:20,k==='t'?81:33,k==='t'?74:61);doc.text(k==='t'?'x':k==='q'?'1':'2',hx,cy+rh/2+.5,{align:'center'})});
     doc.setFont('helvetica','bold');doc.setFontSize(6.8);doc.setTextColor(60,72,90);const tx=fd(c.ter).slice(0,5);
     if(x1+9<ax+aw){doc.text(tx,x1+1,cy+3)}else{doc.text(tx,x1-1,cy+3,{align:'right'})}
     const bg=tint(col,.86);doc.setFillColor(bg[0],bg[1],bg[2]);doc.roundedRect(ax+aw+3,cy+.3,rw-1,rh-1,1.2,1.2,'F');doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.setTextColor(col[0],col[1],col[2]);doc.text(pdfRec(doc,c.fgl,rw-3),ax+aw+3+(rw-1)/2,cy+3,{align:'center'});
