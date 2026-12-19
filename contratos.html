@@ -1861,7 +1861,7 @@ function contrCell(c,k){return k==='prio'?`<span class="chip ${PRIO_CLS[c.prio]}
   k==='ult'?(c.ult?`${c.ult.fecha?fd(c.ult.fecha):'Avisado (sin fecha)'}<div style="font-size:11px;color:var(--muted)">${esc(c.ult.tipo)}${c.ult.resp?' · '+esc(c.ult.resp):''}</div>`:'<span class="chip crit">sin aviso</span>'):esc(c[k]??'')}
 function contrFichaHTML(r){const F=(l,v,w)=>v?`<div class="fi${w?' w':''}"><small>${l}</small><b>${v}</b></div>`:'';
   return '<tbody><tr><td class="ficha" colspan="99">'+r.map(c=>{const h=c.hit||{};return `<div class="fc"><div class="fh"><span>${esc(c.id)}</span><em>${esc(c.prov)}</em></div><div class="fn">${esc(c.nom||'')}</div><div class="fg">`+
-   F('Término actual',contrCell(c,'ter')+' · '+contrCell(c,'dias')+' d')+F('Estado final',contrCell(c,'fgl'))+F('Etapa de gestión',esc(c.gEtl||''))+F('Estado licitación',esc(c.estLic||''))+
+   F('Inicio del contrato',c.ini?fd(c.ini):'—')+F('Término actual',contrCell(c,'ter')+' · '+contrCell(c,'dias')+' d')+F('Estado final',contrCell(c,'fgl'))+F('Etapa de gestión',esc(c.gEtl||''))+F('Estado licitación',esc(c.estLic||''))+
    F('Aviso y solicitud de informe',h.q?fd(h.q):'—')+F('Entrega a licitaciones',h.s?fd(h.s):'—')+F('Aviso de término',h.t?fd(h.t):'—')+F('Saldo',contrCell(c,'saldo'))+
    F('Referente',esc(c.ref||''))+F('Observaciones',esc(c.obs||''),1)+`</div></div>`}).join('')+'</td></tr></tbody>'}
 function contrTableHTML(r,sort,COLS=CCOLS){return '<thead><tr>'+COLS.map(([k,l])=>`<th class="sortable" data-k="${k}">${l}${sort.k===k?(sort.dir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
