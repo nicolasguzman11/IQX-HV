@@ -583,7 +583,7 @@ tr.total td{font-weight:600;background:var(--surface-2)}
       <button class="view" role="tab" data-s="val" aria-selected="false"><span class="v-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 14l2.2 2.2L15.5 12"/></svg></span><span class="v-t">Validación y órdenes de compra</span><span class="v-d">Tiempos, devoluciones, órdenes por convenio</span></button>
     </div>
     <div class="sub" id="sub-wrap"><span id="sub"></span></div>
-    <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip neu" id="src"></span><button class="btn" id="f-reload" style="align-self:auto">Actualizar datos</button><button class="btn mode-btn" id="f-mode" style="align-self:auto" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Fondo oscuro</span></button><button class="btn btn-rep" id="rep-gen" style="align-self:auto" hidden>⬇ Descargar reporte general</button></div>
+    <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip neu" id="src"></span><button class="btn" id="f-reload" style="align-self:auto">Actualizar datos</button><button class="btn mode-btn" id="f-mode" style="align-self:auto" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Fondo oscuro</span></button><button class="btn btn-rep" id="rep-gen" style="align-self:auto" hidden>⬇ Descargar reporte general</button><button class="btn btn-rep" id="tv-res" style="align-self:auto" hidden title="Resumen general, Carta Gantt y validación en pantalla completa">📺 Modo TV</button></div>
     
   </div>
 </header>
@@ -936,7 +936,7 @@ function showPanels(){const a=curPanel();document.documentElement.classList.togg
   document.querySelectorAll('.view[data-v]').forEach(v=>v.setAttribute('aria-selected',v.dataset.v===VIEW));
   document.getElementById('f-resp').closest('label').hidden=(VIEW==='unidad');
   document.querySelector('.filters').hidden=(a==='contr'||a==='def'||a==='vg'||a==='con'||a==='ocm');
-  document.querySelector('.bar').hidden=(SECTION!=='val');document.getElementById('rep-gen').hidden=(SECTION!=='contr');document.getElementById('sub-wrap').hidden=(SECTION!=='val');
+  document.querySelector('.bar').hidden=(SECTION!=='val');document.getElementById('rep-gen').hidden=(SECTION!=='contr');document.getElementById('tv-res').hidden=(SECTION!=='contr');document.getElementById('sub-wrap').hidden=(SECTION!=='val');
   document.querySelectorAll('.sec-views .view').forEach(v=>v.setAttribute('aria-selected',v.dataset.s===SECTION));
   const c2=document.getElementById('tab-comp2');c2.hidden=(VIEW==='interno');
   if(VIEW==='interno'&&c2.getAttribute('aria-selected')==='true'){c2.setAttribute('aria-selected','false');document.getElementById('tab-ind').setAttribute('aria-selected','true');return showPanels()}
@@ -1600,9 +1600,9 @@ function renderCal(){
     return `<button type="button" class="gs-t${GT.e===String(i)?' on':''}" data-e="${i}" style="--c:${ETG_COL[i]}"><b>${n}</b><span>${e}</span></button>`}).join('');
   sm.querySelectorAll('.gs-t').forEach(b=>b.onclick=()=>{GT.e=GT.e===b.dataset.e?'':b.dataset.e;document.getElementById('gt-f').value=GT.e;renderCal()});
   const q=normH(GT.q||''),rows=all.filter(c=>(GT.e===''||c.gEt===+GT.e)&&(!q||normH(c.id+' '+c.prov+' '+(c.nom||'')).includes(q))).sort((a,b)=>(GT.g==='et'?a.gEt-b.gEt:0)||a.ter-b.ter||String(a.id).localeCompare(String(b.id)));
-  const per=Math.max(5,Math.floor((innerHeight-430)/50)),gp=Math.max(1,Math.ceil(rows.length/per)),pgs=TV.on?gp+2:1;if(TV.on){TV.pages=pgs;TV.page%=pgs;TV.slide=TV.page===0?'ind':TV.page===pgs-1?'val':'gt'}else TV.slide='gt';
+  const per=Math.max(5,Math.floor((innerHeight-430)/50)),gp=Math.max(1,Math.ceil(rows.length/per)),full=TV.on&&TV.mode==='full',pgs=TV.on?gp+(full?2:0):1;if(TV.on){TV.pages=pgs;TV.page%=pgs;TV.slide=full?(TV.page===0?'ind':TV.page===pgs-1?'val':'gt'):'gt'}else TV.slide='gt';
   if(TV.on&&TV.slide!=='gt'){gt.innerHTML=TV.slide==='ind'?tvSlideInd():tvSlideVal();TV.n=rows.length;tvChrome(rows.length);tvStatus();return}
-  const off=TV.on?(TV.page-1)*per:0,vis=TV.on?rows.slice(off,off+per):rows;
+  const off=TV.on?(TV.page-(full?1:0))*per:0,vis=TV.on?rows.slice(off,off+per):rows;
   document.getElementById('gt-n').textContent=`${new Set(rows.map(c=>c.id)).size} licitaciones · ${rows.length} contratos en el calendario`;
   const months=[];for(let d=new Date(W0);d<W1;d=new Date(d.getFullYear(),d.getMonth()+1,1))months.push(new Date(d));
   const bands=months.map(m=>{const l=pc(m),r=pc(new Date(m.getFullYear(),m.getMonth()+1,1));return `left:${l}%;width:${r-l}%`});
@@ -1644,7 +1644,7 @@ function tvChrome(n){const top=document.getElementById('tv-top'),ft=document.get
 function tvStatus(){const e=document.getElementById('tv-st');if(e)e.textContent=TV.paused?'en pausa':TV.hover?'en pausa mientras miras una licitación':'cambia cada 20 s'}
 function tvTimer(){clearInterval(TV.timer);TV.timer=setInterval(()=>{if(TV.pages>1&&!TV.paused&&!TV.hover&&!detOpen()){TV.page=(TV.page+1)%TV.pages;renderCal()}else tvChrome(TV.n||0)},20000)}
 function tvGo(d){if(!TV.on||TV.pages<2)return;TV.page=(TV.page+d+TV.pages)%TV.pages;renderCal();tvTimer()}
-function setTv(on){TV.on=on;document.documentElement.classList.toggle('tvmode',on);TV.page=0;const c=document.getElementById('gt-card');c.classList.toggle('tv',on);document.documentElement.style.overflow=on?'hidden':'';clearInterval(TV.timer);
+function setTv(on,mode){TV.on=on;if(on)TV.mode=mode||'gantt';const pv=document.getElementById('p-vg');if(on&&TV.mode==='full')pv.hidden=false;if(!on&&pv.hidden===false&&SECTION!=='vg')pv.hidden=true;document.documentElement.classList.toggle('tvmode',on);TV.page=0;const c=document.getElementById('gt-card');c.classList.toggle('tv',on);document.documentElement.style.overflow=on?'hidden':'';clearInterval(TV.timer);
   if(on){TV.paused=false;TV.hover=false;tvTimer();const fe=document.documentElement;if(fe.requestFullscreen&&!document.fullscreenElement)fe.requestFullscreen().catch(()=>{})}
   else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   renderCal()}
@@ -1776,8 +1776,8 @@ function pdfGantt(doc,W,H,y0){
     cy+=rh});
   cierra()}
 document.getElementById('rep-gen').addEventListener('click',descargarReporteGeneral);
-document.getElementById('gt-pres').addEventListener('click',()=>setTv(!TV.on));
-if(/[?&]tv=1/.test(location.search)){const go=()=>{const v=document.querySelector('.view[data-s="vg"]');if(v)v.click();setTv(true)};setTimeout(go,600)}
+document.getElementById('gt-pres').addEventListener('click',()=>setTv(!TV.on,'gantt'));document.getElementById('tv-res').addEventListener('click',()=>setTv(true,'full'));
+if(/[?&]tv=(1|resumen)/.test(location.search))setTimeout(()=>setTv(true,'full'),600);else if(/[?&]tv=gantt/.test(location.search)){const go=()=>{const v=document.querySelector('.view[data-s="vg"]');if(v)v.click();setTv(true,'gantt')};setTimeout(go,600)}
 document.getElementById('gt-q').addEventListener('input',e=>{GT.q=e.target.value;renderCal()});
 document.getElementById('gt-f').addEventListener('change',e=>{GT.e=e.target.value;renderCal()});
 document.getElementById('gt-g').addEventListener('change',e=>{GT.g=e.target.value;renderCal()});
