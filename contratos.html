@@ -1594,7 +1594,7 @@ function renderCal(){
   const MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],DAY=864e5,HZ=TV.on?120:GT.h==='max'?Math.ceil((new Date(2028,0,1)-HOY)/DAY):(+GT.h||90);
   const d0=new Date(HOY.getTime()-45*DAY),d1=new Date(HOY.getTime()+HZ*DAY);
   const W0=new Date(d0.getFullYear(),d0.getMonth(),1),W1=new Date(d1.getFullYear(),d1.getMonth()+1,1),TOT=W1-W0,pc=d=>Math.max(0,Math.min(100,(d-W0)/TOT*100));
-  const all=gtCands(HZ);window.CALD={};
+  const all=gtCands(HZ).filter(c=>!TV.on||c.ter<=d1);window.CALD={};
   // resumen por etapa
   sm.innerHTML=ETG.map((e,i)=>{const n=all.filter(c=>c.gEt===i).length,k='e'+i;window.CALD[k]=['Etapa «'+e+'»',all.filter(c=>c.gEt===i)];
     return `<button type="button" class="gs-t${GT.e===String(i)?' on':''}" data-e="${i}" style="--c:${ETG_COL[i]}"><b>${n}</b><span>${e}</span></button>`}).join('');
