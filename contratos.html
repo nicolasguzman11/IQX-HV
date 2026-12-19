@@ -229,12 +229,18 @@ html[data-mode="dark"] .cn-open{background:#161f2c !important}html[data-mode="da
 .view:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .detail{position:fixed;inset:0;z-index:10000;background:rgba(10,16,26,.45);display:flex;align-items:stretch;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 16px}
 :root.tvmode .detail{align-items:center;background:rgba(5,10,24,.62)}
-:root.tvmode .det-box{--ground:#101f40;--surface:#14244a;--ink:#eaf0fb;--ink-2:#c4d0e6;--muted:#9fb0cc;--line:#223763;width:min(1180px,92%);max-height:64vh;background:linear-gradient(180deg,#14284f,#0f1d3d);color:#eaf0fb;border:1px solid #2d4577;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+:root.tvmode .det-box{--ground:#101f40;--surface:#14244a;--ink:#eaf0fb;--ink-2:#c4d0e6;--muted:#9fb0cc;--line:#223763;width:min(1180px,92%);max-height:78vh;background:linear-gradient(180deg,#14284f,#0f1d3d);color:#eaf0fb;border:1px solid #2d4577;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 :root.tvmode .det-head{background:transparent;border-bottom-color:#223763}:root.tvmode .det-head h2{font-size:24px;color:#fff}
 :root.tvmode .det-box .btn{background:#1d3a6b;color:#fff;border-color:#2d4577;font-size:15px;padding:9px 16px}
 :root.tvmode .det-box input{background:#0c1730;color:#eaf0fb;border-color:#2d4577}
 :root.tvmode #det-table{font-size:15px;background:#12234a;border-color:#223763;color:#eaf0fb}:root.tvmode #det-table th{background:#182d5a;color:#9fb0cc}:root.tvmode #det-table td{border-color:#223763}
-:root.tvmode .det-note{display:none}
+:root.tvmode .det-note,:root.tvmode #det-q{display:none}
+:root.tvmode .det-scroll{overflow-x:hidden !important}:root.tvmode #det-table{table-layout:fixed;width:100%}:root.tvmode #det-table td,:root.tvmode #det-table th{white-space:normal !important;word-break:break-word;min-width:0 !important}
+:root.tvmode #det-table td.ficha{display:block;padding:14px 8px !important;background:transparent !important}
+:root.tvmode .fc{margin-bottom:14px}:root.tvmode .fh{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}:root.tvmode .fh span{font:800 26px var(--fb);color:#fff}:root.tvmode .fh em{font-style:normal;font-size:20px;color:#c4d0e6}
+:root.tvmode .fn{margin:6px 0 12px;font-size:16px;color:#9fb0cc;line-height:1.35}
+:root.tvmode .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}:root.tvmode .fi{background:#12234a;border:1px solid #223763;border-radius:12px;padding:9px 14px}:root.tvmode .fi.w{grid-column:1/-1}
+:root.tvmode .fi small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8fa3c4;margin-bottom:3px}:root.tvmode .fi b{font-size:19px;font-weight:600;color:#eaf0fb;line-height:1.3}
 :root.tvmode .det-box .tbl-wrap,:root.tvmode .det-box .det-scroll{background:transparent !important;color-scheme:dark}
 :root.tvmode #det-table th,:root.tvmode #det-table thead th{background:#182d5a !important;color:#b9c7e0 !important;border-color:#223763 !important}
 :root.tvmode #det-table td{background:#12234a !important;color:#eaf0fb !important;border-color:#223763 !important}
@@ -937,7 +943,7 @@ function renderContrDetail(){const {rows,sort}=DET;const q=(document.getElementB
   document.getElementById('det-title').textContent=DET.title;
   document.getElementById('det-sub').textContent=`${new Set(r.map(c=>c.id)).size} licitaciones · ${r.length} contratos por proveedor · ${r.filter(c=>!c.ult).length} sin aviso · saldo ${pesos(sum(r,'saldo'))}`;
   document.querySelector('.det-note').innerHTML='Una fila por proveedor, agrupadas por licitación en orden de prioridad. Haz clic en el título de una columna para reordenar.';
-  document.getElementById('det-table').innerHTML=contrTableHTML(r,sort);
+  document.getElementById('det-table').innerHTML=(typeof TV!=='undefined'&&TV.on)?(r.length<=2?contrFichaHTML(r):contrTableHTML(r,sort,[['id','ID licitación'],['prov','Proveedor'],['ter','Término'],['dias','Días'],['fgl','Estado final']])):contrTableHTML(r,sort);
   document.querySelectorAll('#det-table th.sortable').forEach(th=>th.onclick=()=>{const k=th.dataset.k;DET.sort=DET.sort.k===k?{k,dir:-DET.sort.dir}:{k,dir:['saldo','nAv','ult'].includes(k)?-1:1};renderDetail()});
 }
 function renderDetail(){if(DET.kind==='contr')return renderContrDetail();document.querySelector('.det-note').innerHTML='Haz clic en el título de una columna para ordenar. Proveedores en <span class="devd" style="padding:0 4px">naranjo</span> = proceso devuelto a referente.';const {rows,sort}=DET;const q=(document.getElementById('det-q').value||'').toLowerCase();
@@ -1853,6 +1859,11 @@ function contrCell(c,k){return k==='prio'?`<span class="chip ${PRIO_CLS[c.prio]}
   k==='estado'?`<span class="chip ${FIN_CLS[c.final]}" style="font-weight:600">${esc(c.estado.charAt(0)+c.estado.slice(1).toLowerCase())}</span>`:
   k==='etapa'?`<span class="chip ${c.etapa==='Sin gestión'?(c.final==='CRITICO'||c.final==='SEGUIMIENTO'?'crit':'neu'):c.etapa==='Término avisado'?'good':'neu'}">${esc(c.etapa)}</span>`:
   k==='ult'?(c.ult?`${c.ult.fecha?fd(c.ult.fecha):'Avisado (sin fecha)'}<div style="font-size:11px;color:var(--muted)">${esc(c.ult.tipo)}${c.ult.resp?' · '+esc(c.ult.resp):''}</div>`:'<span class="chip crit">sin aviso</span>'):esc(c[k]??'')}
+function contrFichaHTML(r){const F=(l,v,w)=>v?`<div class="fi${w?' w':''}"><small>${l}</small><b>${v}</b></div>`:'';
+  return '<tbody><tr><td class="ficha" colspan="99">'+r.map(c=>{const h=c.hit||{};return `<div class="fc"><div class="fh"><span>${esc(c.id)}</span><em>${esc(c.prov)}</em></div><div class="fn">${esc(c.nom||'')}</div><div class="fg">`+
+   F('Término actual',contrCell(c,'ter')+' · '+contrCell(c,'dias')+' d')+F('Estado final',contrCell(c,'fgl'))+F('Etapa de gestión',esc(c.gEtl||''))+F('Estado licitación',esc(c.estLic||''))+
+   F('Aviso y solicitud de informe',h.q?fd(h.q):'—')+F('Entrega a licitaciones',h.s?fd(h.s):'—')+F('Aviso de término',h.t?fd(h.t):'—')+F('Saldo',contrCell(c,'saldo'))+
+   F('Referente',esc(c.ref||''))+F('Observaciones',esc(c.obs||''),1)+`</div></div>`}).join('')+'</td></tr></tbody>'}
 function contrTableHTML(r,sort,COLS=CCOLS){return '<thead><tr>'+COLS.map(([k,l])=>`<th class="sortable" data-k="${k}">${l}${sort.k===k?(sort.dir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
   (r.length?r.slice(0,600).map((c,i,A)=>`<tr${sort.k==='lr'&&i&&A[i-1].id!==c.id?' class="lic-sep"':''}>`+COLS.map(([k])=>`<td class="${k==='nom'?'cnom':k==='prov'?'prov':''}"${k==='nom'?` title="${esc(c.nom)}"`:''}>${k==='nom'?esc(c.nom.length>70?c.nom.slice(0,68)+'…':c.nom):contrCell(c,k)}</td>`).join('')+'</tr>').join(''):'<tr><td colspan="${COLS.length}" class="empty">Sin contratos con estos filtros</td></tr>')+'</tbody>'}
 // avisos en el análisis interno
