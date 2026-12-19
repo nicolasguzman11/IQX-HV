@@ -1596,7 +1596,7 @@ function pdfPanel(doc,x,y,w,h,titulo){doc.setDrawColor(210,216,226);doc.setFillC
   doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(20,33,61);doc.text(titulo,x+5,y+7)}
 // ===== Reporte quincenal (PDF): contratos que vencen en 60 días, renovación según INFO CONTRATOS · Estado licitación
 function reporteDatos(){
-  const dias=90,rows=gtCands(dias).filter(c=>c.dias!=null&&c.dias>=0).sort((a,b)=>a.gEt-b.gEt||a.ter-b.ter||String(a.id).localeCompare(String(b.id)));
+  const dias=90,rows=gtCands(dias).filter(c=>c.dias!=null&&c.dias>=0).sort((a,b)=>a.ter-b.ter||String(a.id).localeCompare(String(b.id)));
   const n=f=>rows.filter(f).length;
   return {dias,rows,lic:new Set(rows.map(c=>c.id)).size,gest:n(c=>c.fg==='gest'),ren:n(c=>c.fg==='ren'),nr:n(c=>c.fg==='rech'||c.fg==='sinren'),fin:n(c=>c.fg==='fin'),et:ETG.map((e,i)=>n(c=>c.gEt===i)),
     con:n(c=>repCls(c)==='si'),sin:n(c=>repCls(c)==='no'),otr:n(c=>repCls(c)==='otro'),sa:n(c=>!c.ult)}}
@@ -1651,7 +1651,9 @@ function descargarReporteGeneral(){
     doc.setFillColor(col[0],col[1],col[2]);doc.roundedRect(x,27,kw,1.6,.8,.8,'F');
     doc.setFont('helvetica','bold');doc.setFontSize(24);doc.setTextColor(col[0],col[1],col[2]);doc.text(String(v),cx,40,{align:'center'});
     doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90,103,120);doc.text(t,cx,46.5,{align:'center'})});
-  const fh=k=>c=>c.hit&&c.hit[k]?fd(c.hit[k]):'';const body=R.rows.map(c=>[c.id,c.prov,fd(c.ter),String(c.dias),fh('q')(c),fh('s')(c),fh('t')(c),c.fgl,c.obs||'']);
+  const fh=k=>c=>c.hit&&c.hit[k]?fd(c.hit[k]):'';const body=[],MAPR=[],MNT=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];let lm=-1;
+  R.rows.forEach(c=>{const k=c.ter.getFullYear()*12+c.ter.getMonth();if(k!==lm){lm=k;body.push([{content:MNT[c.ter.getMonth()]+' '+c.ter.getFullYear()+' · '+R.rows.filter(x=>x.ter.getFullYear()*12+x.ter.getMonth()===k).length+' contratos',colSpan:9,styles:{fillColor:[222,233,249],textColor:[20,33,61],fontStyle:'bold',halign:'left',fontSize:8.2}}]);MAPR.push(null)}
+    body.push([c.id,c.prov,fd(c.ter),String(c.dias),fh('q')(c),fh('s')(c),fh('t')(c),c.fgl,c.obs||'']);MAPR.push(c)});
   if(!body.length)body.push(['Sin contratos que venzan en los próximos '+R.dias+' días','','','','','','','','','']);
   {const gw=(W-28-5)/2,y0=55,hh=37;
     const b1=R.rows.filter(c=>c.dias<=30).length,b2=R.rows.filter(c=>c.dias>30&&c.dias<=60).length,b3=R.rows.filter(c=>c.dias>60).length;
@@ -1663,7 +1665,7 @@ function descargarReporteGeneral(){
     theme:'grid',styles:{font:'helvetica',fontSize:7.8,cellPadding:1.6,textColor:[30,41,59],lineColor:[217,222,231],lineWidth:.1,overflow:'linebreak',valign:'middle'},
     headStyles:{fillColor:[20,33,61],textColor:255,fontStyle:'bold',fontSize:7.5,halign:'center'},alternateRowStyles:{fillColor:[248,250,252]},
     columnStyles:{0:{cellWidth:24},1:{cellWidth:40},2:{cellWidth:19,halign:'center'},3:{cellWidth:10,halign:'center'},4:{cellWidth:26,halign:'center'},5:{cellWidth:24,halign:'center'},6:{cellWidth:22,halign:'center'},7:{cellWidth:30,halign:'center',fontStyle:'bold'},8:{cellWidth:'auto'}},
-    didParseCell:h=>{if(h.section!=='body')return;const c=R.rows[h.row.index];if(!c)return;
+    didParseCell:h=>{if(h.section!=='body')return;const c=MAPR[h.row.index];if(!c)return;
       if(h.column.index===7){const col=hexRgb(FG[c.fg][1]);h.cell.styles.textColor=col;h.cell.styles.fillColor=col.map(v=>Math.round(v+(255-v)*.86))}
       if(h.column.index===3&&c.dias<=30){h.cell.styles.textColor=[185,56,48];h.cell.styles.fontStyle='bold'}},
     margin:{left:14,right:14,bottom:14,top:14}});
@@ -1687,19 +1689,19 @@ function pdfGantt(doc,W,H,y0){
   const lw=78,rw=30,ax=14+lw+2,aw=W-14-ax-rw-2,rh=4.8,X=d=>ax+aw*Math.max(0,Math.min(TOT,d+PAS))/TOT,MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
   const dd=d=>Math.round((d-HOY)/864e5),tint=(c,k)=>c.map(v=>Math.round(v+(255-v)*k));
   const cab=(y)=>{doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(20,33,61);doc.text('Carta Gantt · gestión de contratos por vencer ('+DIAS+' días)',14,y);
-    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90,103,120);doc.text(R.length+' contratos agrupados por etapa de gestión · tramos de color: naranjo = aviso y solicitud de informe, morado = entregado a licitaciones · parte clara: tiempo hasta el término',14,y+5);doc.text('Círculos: 1 aviso y solicitud de informe al referente · 2 entrega de informes a licitaciones · x aviso de término (el color de la parte clara es el estado final)',14,y+9.5)};
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90,103,120);doc.text(R.length+' contratos ordenados por fecha de vencimiento · tramos de color: naranjo = aviso y solicitud de informe, morado = entregado a licitaciones · parte clara: tiempo hasta el término',14,y+5);doc.text('Círculos: 1 aviso y solicitud de informe al referente · 2 entrega de informes a licitaciones · x aviso de término (el color de la parte clara es el estado final)',14,y+9.5)};
   const eje=(y)=>{doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(20,33,61);doc.text('Licitación · proveedor',14,y+3.5);doc.text('Estado final',ax+aw+rw/2+2,y+3.5,{align:'center'});
     for(let d=-30;d<=DIAS;d+=15){const dt=new Date(HOY.getTime()+d*864e5);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(90,103,120);doc.text(String(dt.getDate()).padStart(2,'0')+' '+MN[dt.getMonth()],X(d),y+3.5,{align:'center'})}}
   const leyenda=()=>{let x=14;const y=H-8;doc.setFont('helvetica','normal');doc.setFontSize(8);Object.values(FG).forEach(([t,h])=>{const c=hexRgb(h);doc.setFillColor(c[0],c[1],c[2]);doc.rect(x,y-2.6,3.2,3.2,'F');doc.setTextColor(60,72,90);doc.text(t,x+5,y);x+=doc.getTextWidth(t)+13})};
   let y=y0;cab(y);y+=14;eje(y);let top=y+6,cy=top;
   const cierra=()=>{doc.setDrawColor(226,231,239);doc.setLineWidth(.15);for(let d=-30;d<=DIAS;d+=15)doc.line(X(d),top-1.5,X(d),cy);doc.setDrawColor(201,81,74);doc.setLineWidth(.5);doc.line(X(0),top-1.5,X(0),cy);doc.setLineWidth(.2);leyenda()};
   if(!R.length){doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(90,103,120);doc.text('No hay contratos que venzan en los próximos '+DIAS+' días.',14,cy+4);leyenda();return}
-  let lastG=-1,n=0;
+  let lastG=-1,n=0;const mk=c=>c.ter.getFullYear()*12+c.ter.getMonth(),MNL=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
   R.forEach(c=>{
-    const need=rh+(c.gEt!==lastG?rh+1:0);
+    const need=rh+(mk(c)!==lastG?rh+1:0);
     if(cy+need>H-14){cierra();doc.addPage();y=14;cab(y);eje(y+14);top=y+20;cy=top;lastG=-1}
-    if(c.gEt!==lastG){lastG=c.gEt;n=0;const gc=hexRgb(ETG_COL[c.gEt]);doc.setFillColor(gc[0],gc[1],gc[2]);doc.rect(14,cy,1.6,rh,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.8);doc.setTextColor(20,33,61);
-      doc.text(ETG[c.gEt]+'  ('+R.filter(x=>x.gEt===c.gEt).length+')',18,cy+3.4);cy+=rh+1}
+    if(mk(c)!==lastG){lastG=mk(c);n=0;const gc=hexRgb('#2F6FB5');doc.setFillColor(gc[0],gc[1],gc[2]);doc.rect(14,cy,1.6,rh,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.8);doc.setTextColor(20,33,61);
+      doc.text(MNL[c.ter.getMonth()]+' '+c.ter.getFullYear()+'  ('+R.filter(x=>mk(x)===lastG).length+' contratos)',18,cy+3.4);cy+=rh+1}
     if(n++%2===0){doc.setFillColor(248,250,252);doc.rect(14,cy-.4,W-28,rh,'F')}
     const col=hexRgb(FG[c.fg][1]);
     doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(20,33,61);doc.text(c.id,14.5,cy+3);
